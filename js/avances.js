@@ -1,7 +1,7 @@
 // Avances guardados en este navegador.
 (function (g) {
   const CLAVE = 'mecanografia.v1';
-  const vacio = () => ({ teclado: 'latam', actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, historial: [], letras: {}, semanas: {} });
+  const vacio = () => ({ teclado: 'latam', sonido: 1, letra: 1, actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, historial: [], letras: {}, semanas: {} });
 
   function cargar(almacen) {
     try {
@@ -49,7 +49,7 @@
   const peores = letras => Object.entries(letras).filter(([, [, mal]]) => mal)
     .sort(([, a], [, b]) => b[1] - a[1] || a[0] - b[0]);
 
-  // Los indicadores parten de cero; los niveles y el teclado elegido se conservan.
+  // Los indicadores parten de cero; los niveles y los ajustes se conservan.
   function borrarIndicadores(d) {
     const { ejercicios, segundos, mejor, historial, letras, semanas } = vacio();
     Object.assign(d, { ejercicios, segundos, mejor, historial, letras, semanas });

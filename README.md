@@ -7,8 +7,9 @@ App web en español para practicar mecanografía y aprender a escribir sin mirar
 ## Qué hace
 
 - Tiene cuarenta y un niveles en seis etapas, desde las primeras teclas hasta textos a 60 palabras por minuto, con clases por tema como viajes, cocina, ciencia o historia. Se pueden elegir en cualquier orden, y cada uno tiene su meta de precisión y velocidad.
-- Muestra en pantalla la tecla que toca y el dedo que corresponde, en teclado latinoamericano o de España.
-- Suena distinto cuando aciertas y cuando te equivocas, y permite borrar para corregir.
+- Muestra en pantalla la tecla que toca y, en un dibujo de las manos, el dedo que corresponde, en teclado latinoamericano o de España.
+- Suena distinto cuando aciertas y cuando te equivocas, y permite borrar para corregir. El volumen se puede subir, bajar o apagar.
+- Permite agrandar o achicar la letra del ejercicio.
 - Muestra tu velocidad, tu precisión y las letras en que más fallas.
 
 Los avances se guardan en el navegador que uses, sin cuentas. No pasan a otro navegador ni a otro computador, y se pierden si borras los datos de navegación. La versión web y la copia descargada guardan avances por separado.

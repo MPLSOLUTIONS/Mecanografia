@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Práctica de mecanografía</title>
-<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con cuarenta y un niveles que se pueden elegir en cualquier orden: teclas, frases y clases por tema, como viajes, cocina, ciencia, historia, cuentos y refranes. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado que señala la tecla y el dedo, con sonidos distintos para aciertos y errores. Guarda en el navegador el historial, las letras con más errores y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
+<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con cuarenta y un niveles que se pueden elegir en cualquier orden: teclas, frases y clases por tema, como viajes, cocina, ciencia, historia, cuentos y refranes. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado que señala la tecla y dos manos que muestran el dedo, con sonidos ajustables y letra de tamaño variable. Guarda en el navegador el historial, las letras con más errores y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap">
@@ -16,6 +16,8 @@
     <h1>Práctica de mecanografía</h1>
     <nav><a href="#niveles">Niveles</a><a href="#avances">Avances</a></nav>
     <label for="distribucion">Teclado <select id="distribucion"></select></label>
+    <button id="sonido"></button>
+    <div class="tamano" role="group" aria-label="Tamaño de letra"><button id="letra-menos" aria-label="Achicar la letra" title="Achicar la letra">A−</button><button id="letra-mas" aria-label="Agrandar la letra" title="Agrandar la letra">A+</button></div>
   </header>
 
   <div class="hoja" id="hoja">
@@ -42,7 +44,11 @@
     <p class="carrete"><b id="vivo-ppm">0</b><span title="palabras por minuto">ppm</span></p>
     <p class="carrete"><b id="vivo-precision">100 %</b><span>precisión</span></p>
     <p class="carrete"><b id="vivo-completado">0 %</b><span title="parte del ejercicio escrita correctamente">completado</span></p>
-    <p class="pista" id="pista"></p>
+    <div class="manos">
+      <svg id="mano-izq" viewBox="0 0 130 124" aria-hidden="true"></svg>
+      <p class="pista" id="pista"></p>
+      <svg id="mano-der" viewBox="0 0 130 124" aria-hidden="true"></svg>
+    </div>
   </div>
   <div class="teclado" id="teclado" aria-hidden="true"></div>
 </section>

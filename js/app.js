@@ -51,8 +51,18 @@
     $('teclado').replaceChildren(...filas, ultima);
   }
 
+  // Manos vistas desde arriba: la derecha es el reflejo de la izquierda.
+  function dibujarMano(id, dedos, reflejo) {
+    const dedo = (n, x, y, alto, giro) => `<rect data-dedo="${n}" x="${x}" y="${y}" width="17" height="${alto}" rx="8.5" transform="rotate(${giro} ${x + 8} 90)"/>`;
+    const formas = '<path d="M22 74C20 96 24 106 32 113Q54 124 74 113C84 105 90 92 90 74Q56 60 22 74Z"/>'
+      + dedo(dedos[0], 19, 40, 50, -13) + dedo(dedos[1], 35, 18, 72, -5) + dedo(dedos[2], 53, 9, 80, 1) + dedo(dedos[3], 71, 18, 70, 8)
+      + '<rect data-dedo="pulgar" x="72" y="50" width="18" height="56" rx="9" transform="rotate(46 81 98)"/>';
+    // El contorno va debajo de los rellenos para que dedos y palma se vean como una sola mano.
+    $(id).innerHTML = `<g${reflejo ? ' transform="matrix(-1 0 0 1 130 0)"' : ''}><g class="contorno">${formas}</g>${formas}</g>`;
+  }
+
   function marcarTecla() {
-    for (const t of $('teclado').querySelectorAll('.toca,.dedo')) t.classList.remove('toca', 'dedo');
+    for (const t of $('practica').querySelectorAll('.toca,.dedo')) t.classList.remove('toca', 'dedo');
     if (ej.terminado) { $('pista').textContent = ''; return; }
     const c = ej.letras[ej.pos];
     const pasos = Teclado.pulsaciones(datos.teclado, c);
@@ -63,6 +73,9 @@
       for (const t of $('teclado').querySelectorAll(`[data-dedo="${paso.dedo}"]`)) t.classList.add('dedo');
     enciende(paso.id);
     if (paso.mayus) enciende(paso.dedo < 4 ? 'mayus-der' : 'mayus-izq');
+    const dedos = [paso.dedo ?? 'pulgar'];
+    if (paso.mayus) dedos.push(paso.dedo < 4 ? 7 : 0);
+    for (const d of dedos) for (const r of document.querySelectorAll(`.manos [data-dedo="${d}"]`)) r.classList.add('toca');
 
     let texto;
     if (paso.dedo === null) texto = 'Espacio, con cualquiera de los pulgares';
@@ -141,7 +154,7 @@
     if (c === '\n') return;
     const primera = !ej.empezado;
     const i = ej.pos;
-    Sonido.tecla(ej.escribir(c, performance.now()));
+    Sonido.tecla(ej.escribir(c, performance.now()), datos.sonido);
     tildePulsada = false;
     if (primera) { reloj = setInterval(medidores, 500); }
     actualizar(i);
@@ -405,7 +418,34 @@
     dibujarTeclado();
     marcarTecla();
   };
+
+  const VOLUMENES = [[1, 'normal'], [1.6, 'alto'], [0, 'apagado'], [0.35, 'bajo']];
+  const TAMANOS = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
+  const volumen = () => VOLUMENES.findIndex(([v]) => v === datos.sonido);
+  function aplicarAjustes() {
+    if (volumen() < 0) datos.sonido = 1;
+    if (!TAMANOS.includes(datos.letra)) datos.letra = 1;
+    $('sonido').textContent = 'Sonido: ' + VOLUMENES[volumen()][1];
+    $('texto').style.setProperty('--letra', datos.letra);
+    $('letra-menos').disabled = datos.letra === TAMANOS[0];
+    $('letra-mas').disabled = datos.letra === TAMANOS.at(-1);
+  }
+  const ajustar = (id, cambio) => {
+    // Con el ratón el foco sigue en la hoja: se puede ajustar y seguir escribiendo.
+    $(id).onmousedown = e => e.preventDefault();
+    $(id).onclick = () => { cambio(); guardar(); aplicarAjustes(); };
+  };
+  ajustar('sonido', () => {
+    datos.sonido = VOLUMENES[(volumen() + 1) % VOLUMENES.length][0];
+    Sonido.tecla(true, datos.sonido);
+  });
+  ajustar('letra-menos', () => { datos.letra = TAMANOS[TAMANOS.indexOf(datos.letra) - 1]; });
+  ajustar('letra-mas', () => { datos.letra = TAMANOS[TAMANOS.indexOf(datos.letra) + 1]; });
+  dibujarMano('mano-izq', [0, 1, 2, 3]);
+  dibujarMano('mano-der', [7, 6, 5, 4], true);
+
   function iniciar() {
+    aplicarAjustes();
     if (!Teclado.DISTRIBUCIONES[datos.teclado]) datos.teclado = 'latam';
     $('distribucion').value = datos.teclado;
     dibujarTeclado();
