@@ -83,6 +83,12 @@ main{min-height:calc(100vh - 150px)}
 .cabeza h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin-bottom:10px}
 .cabeza p{max-width:66ch}
 .cuerpo{padding-block:clamp(24px,3.4vw,44px) clamp(40px,6vw,72px)}
+.inicio .cabeza{padding-block:clamp(36px,6vw,80px)}.inicio .cabeza p{font-size:20px}
+.puertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.puertas a{display:flex;flex-direction:column;gap:6px;padding:clamp(20px,3vw,32px);border-radius:16px;text-decoration:none;background:#cfeadb}
+.puertas a:nth-child(2){background:#dcebf8}.puertas a:nth-child(3){background:#ebe3f7}.puertas a:nth-child(4){background:#fdf1cf}
+.puertas a:hover h2{text-decoration:underline}
+.puertas h2{margin:0;font-size:28px;line-height:1.1}.puertas b{margin-top:auto;padding-top:10px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:22px;border-top:1px solid var(--linea);color:var(--gris);font-size:15px}
 ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
 #lista .etapa{grid-column:1/-1;margin-top:28px}#lista .etapa:first-child{margin-top:0}
