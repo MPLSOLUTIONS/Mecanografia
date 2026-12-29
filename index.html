@@ -3,19 +3,29 @@
 <head>
 <meta charset="utf-8">
 <title>Práctica de mecanografía</title>
-<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con cuarenta y un niveles que se pueden elegir en cualquier orden: teclas, frases y clases por tema, como viajes, cocina, ciencia, historia, cuentos y refranes. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado de PC o Mac que muestra qué dedo usar. Tiene páginas de práctica, niveles, avances y ajustes, y guarda en el navegador el historial y las letras con más errores. También: curso de tipeo, typing tutor, test de velocidad.">
+<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con cuarenta y un niveles que se pueden elegir en cualquier orden: teclas, frases y clases por tema, como viajes, cocina, ciencia, historia, cuentos y refranes. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado de PC o Mac que muestra qué dedo usar. Tiene una página de inicio y otras de práctica, niveles, avances y ajustes, y guarda en el navegador el historial y las letras con más errores. También: curso de tipeo, typing tutor, test de velocidad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="estilos.css?v=d05c90f3">
+<link rel="stylesheet" href="estilos.css?v=d396d05d">
 </head>
 <body>
 <header class="sitio">
-  <a class="marca-sitio" href="#practicar"><svg viewBox="0 0 36 36" aria-hidden="true"><rect y="3" width="36" height="33" rx="9" fill="#7cc9a4"/><rect width="36" height="31" rx="9" fill="#cfeadb"/><path d="M11 22V10l7 7 7-7v12" fill="none" stroke="#33413b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Mecanografía</a>
+  <a class="marca-sitio" href="#inicio" aria-label="Mecanografía, ir al inicio"><svg viewBox="0 0 36 36" aria-hidden="true"><rect y="3" width="36" height="33" rx="9" fill="#7cc9a4"/><rect width="36" height="31" rx="9" fill="#cfeadb"/><path d="M11 22V10l7 7 7-7v12" fill="none" stroke="#33413b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Mecanografía</a>
   <nav aria-label="Secciones"><a href="#practicar">Practicar</a><a href="#niveles">Niveles</a><a href="#avances">Avances</a><a href="#ajustes">Ajustes</a></nav>
 </header>
 <main>
-<section class="maquina" id="practica" data-pagina="practicar" aria-label="Practicar">
+<section class="inicio" data-pagina="inicio" hidden>
+  <div class="cabeza"><h1>Aprende a escribir sin mirar el teclado</h1><p>¿Qué quieres hacer hoy?</p></div>
+  <div class="cuerpo puertas">
+    <a href="#practicar"><h2>Practicar</h2><p>Escribe el texto de la hoja y mira qué dedo usar.</p><b id="ini-practicar"></b></a>
+    <a href="#niveles"><h2>Niveles</h2><p>Elige qué ejercitar: teclas, palabras o textos por tema.</p><b id="ini-niveles"></b></a>
+    <a href="#avances"><h2>Avances</h2><p>Revisa tu velocidad, tu precisión y las letras que más fallas.</p><b id="ini-avances"></b></a>
+    <a href="#ajustes"><h2>Ajustes</h2><p>Cambia el teclado, el sonido y el tamaño de letra.</p><b id="ini-ajustes"></b></a>
+  </div>
+</section>
+
+<section class="maquina" id="practica" data-pagina="practicar" hidden aria-label="Practicar">
   <div class="titulo"><h1 id="nivel-nombre"></h1><p id="nivel-meta"></p><a href="#niveles">Cambiar nivel</a></div>
 
   <div class="hoja" id="hoja">
@@ -97,12 +107,12 @@
 </section>
 </main>
 <footer><p>Práctica de mecanografía. Tus avances se guardan solo en este navegador.</p><a href="#avances">Descargar una copia</a></footer>
-<script src="js/teclado.js?v=d05c90f3"></script>
-<script src="js/textos.js?v=d05c90f3"></script>
-<script src="js/niveles.js?v=d05c90f3"></script>
-<script src="js/motor.js?v=d05c90f3"></script>
-<script src="js/avances.js?v=d05c90f3"></script>
-<script src="js/sonido.js?v=d05c90f3"></script>
-<script src="js/app.js?v=d05c90f3"></script>
+<script src="js/teclado.js?v=d396d05d"></script>
+<script src="js/textos.js?v=d396d05d"></script>
+<script src="js/niveles.js?v=d396d05d"></script>
+<script src="js/motor.js?v=d396d05d"></script>
+<script src="js/avances.js?v=d396d05d"></script>
+<script src="js/sonido.js?v=d396d05d"></script>
+<script src="js/app.js?v=d396d05d"></script>
 </body>
 </html>
