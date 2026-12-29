@@ -84,3 +84,25 @@ test('si el navegador no deja guardar, la app sigue', () => {
   assert.deepEqual(Avances.cargar(roto), Avances.vacio());
   assert.equal(Avances.guardar(roto, {}), false);
 });
+
+test('cuenta los errores por letra, los suma y se pueden borrar sin perder niveles', () => {
+  const e = Motor.crear('casa');
+  let t = 0;
+  e.escribir('c', t);
+  e.escribir('x', t += 100);
+  e.borrar(t += 100);
+  for (const c of 'asa') e.escribir(c, t += 100); // corregir no quita el error
+  const letras = e.porLetra();
+  assert.deepEqual(letras, { c: [1, 0], a: [2, 1], s: [1, 0] });
+
+  const d = Avances.vacio();
+  d.teclado = 'espana';
+  const r = { ppm: 20, precision: 75, segundos: 10 };
+  Avances.registrar(d, NIVELES[0], r, true, 1, letras);
+  Avances.registrar(d, NIVELES[0], r, true, 2, { a: [1, 1], s: [3, 3] });
+  assert.deepEqual(Avances.peores(d.letras), [['a', [3, 2]], ['s', [4, 3]]].reverse());
+
+  Avances.borrarIndicadores(d);
+  assert.deepEqual({ ...d, niveles: {} }, { ...Avances.vacio(), teclado: 'espana' });
+  assert.equal(Avances.abierto(d, NIVELES, 1), true);
+});

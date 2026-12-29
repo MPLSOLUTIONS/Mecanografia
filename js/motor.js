@@ -32,6 +32,16 @@
         pulsar(ahora);
         malas.delete(--pos);
       },
+      // Por letra: [veces que apareció, veces que se falló].
+      porLetra() {
+        const cuenta = {};
+        letras.slice(0, vistas).forEach((c, i) => {
+          const n = cuenta[c] ||= [0, 0];
+          n[0]++;
+          if (falladas.has(i)) n[1]++;
+        });
+        return cuenta;
+      },
       medir(ahora) {
         const ms = tiempo(ahora);
         return {
