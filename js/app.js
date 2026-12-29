@@ -78,6 +78,8 @@
   }
 
   // ---------- Ejercicio ----------
+  const color = p => 'nota ' + (p < 80 ? 'baja' : p < 90 ? 'media' : p < 100 ? 'buena' : 'perfecta');
+
   function pintar(i) {
     const e = letras[i];
     if (!e) return;
@@ -90,6 +92,7 @@
     const m = ej.medir(performance.now());
     $('vivo-ppm').textContent = m.ppm;
     $('vivo-precision').textContent = m.precision + ' %';
+    $('vivo-precision').className = color(m.precision);
   }
 
   function estado() {
@@ -167,7 +170,8 @@
     const ok = Motor.supera(n, r);
     const antes = datos.niveles[n.id];
     const record = antes && r.ppm > antes.ppm;
-    Avances.registrar(datos, n, r, ok, Date.now());
+    const errores = ej.porLetra();
+    Avances.registrar(datos, n, r, ok, Date.now(), errores);
     guardar();
 
     const ultimo = nivel === NIVELES.length - 1;
@@ -175,6 +179,8 @@
     $('res-datos').replaceChildren(...[
       ['Velocidad', r.ppm + ' ppm'], ['Precisión', r.precision + ' %'], ['Tiempo', duracion(r.segundos)]
     ].map(dato));
+    $('res-datos').children[1].querySelector('dd').className = color(r.precision);
+    dibujarErrores('errores-sesion', errores);
     const falta = [r.precision < n.precision && `${n.precision} % de precisión`, r.ppm < n.ppm && `${n.ppm} ppm`].filter(Boolean);
     $('res-detalle').textContent = ok
       ? (record ? 'Es tu mejor velocidad en este nivel.' : '')
@@ -275,8 +281,19 @@
   };
   const fechaCorta = f => new Date(f).toLocaleDateString('es', { day: 'numeric', month: 'short' });
 
+  function dibujarErrores(id, letras) {
+    const filas = Avances.peores(letras).slice(0, 8).map(([c, [veces, mal]]) => {
+      const li = crea('li');
+      li.append(crea('b', color(Math.floor(100 * (veces - mal) / veces)), c === ' ' ? 'espacio' : c), ` ${mal} de ${veces}`);
+      return li;
+    });
+    $(id).replaceChildren(...(filas.length ? filas : [crea('li', '', 'Sin errores')]));
+  }
+
   function dibujarAvances() {
     const h = datos.historial;
+    dibujarErrores('errores-general', datos.letras);
+    dibujarErrores('errores-avances', datos.letras);
     $('sin-datos').hidden = h.length > 0;
     $('con-datos').hidden = !h.length;
     if (!h.length) return;
@@ -290,10 +307,20 @@
     $('recientes').replaceChildren(...h.slice(-8).reverse().map(x => {
       const tr = crea('tr');
       tr.append(...[fechaCorta(x.fecha), nombreNivel(x.nivel), x.ppm, x.precision + ' %'].map(v => crea('td', '', v)));
+      tr.lastChild.replaceChildren(crea('span', color(x.precision), x.precision + ' %'));
       return tr;
     }));
     dibujarGrafico();
   }
+
+  $('borrar').onclick = () => $('confirmar').showModal();
+  $('borrar-no').onclick = () => $('confirmar').close();
+  $('borrar-si').onclick = () => {
+    Avances.borrarIndicadores(datos);
+    guardar();
+    dibujarAvances();
+    $('confirmar').close();
+  };
 
   function dibujarGrafico() {
     const svg = $('grafico'), ancho = svg.clientWidth, alto = 240;

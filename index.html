@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Práctica de mecanografía</title>
-<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con quince niveles que se desbloquean al alcanzar una precisión y una velocidad. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado que señala la tecla y el dedo, con sonidos distintos para aciertos y errores. Guarda en el navegador el historial y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
+<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con quince niveles que se desbloquean al alcanzar una precisión y una velocidad. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado que señala la tecla y el dedo, con sonidos distintos para aciertos y errores. Guarda en el navegador el historial, las letras con más errores y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap">
@@ -29,6 +29,10 @@
       <h3 id="res-titulo" tabindex="-1"></h3>
       <dl id="res-datos"></dl>
       <p id="res-detalle"></p>
+      <div class="errores">
+        <div><h4>Errores por letra en esta sesión</h4><ul id="errores-sesion"></ul></div>
+        <div><h4>Errores por letra en general</h4><ul id="errores-general"></ul></div>
+      </div>
       <div class="botones"><button id="seguir" class="principal"></button><button id="repetir">Repetir</button></div>
     </div>
   </div>
@@ -56,9 +60,18 @@
     <dl class="cifras" id="cifras"></dl>
     <h3>Velocidad en tus últimos ejercicios (ppm)</h3>
     <div class="grafico"><svg id="grafico" role="img"></svg></div>
+    <h3>Letras con más errores</h3>
+    <p class="ayuda">Veces que fallaste cada letra, de las veces que apareció.</p>
+    <ul id="errores-avances"></ul>
     <h3>Ejercicios recientes</h3>
     <table><thead><tr><th>Fecha</th><th>Nivel</th><th>ppm</th><th>Precisión</th></tr></thead><tbody id="recientes"></tbody></table>
+    <button id="borrar">Borrar indicadores</button>
   </div>
+  <dialog id="confirmar" aria-labelledby="confirmar-titulo">
+    <h3 id="confirmar-titulo">¿Borrar los indicadores?</h3>
+    <p>Se borran los errores por letra, el historial, la mejor velocidad y el tiempo de práctica. Tus niveles superados se conservan. No se puede deshacer.</p>
+    <div class="botones"><button id="borrar-no">Cancelar</button><button id="borrar-si" class="principal">Borrar</button></div>
+  </dialog>
 </section>
 </main>
 <script src="js/teclado.js"></script>
