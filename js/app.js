@@ -19,13 +19,14 @@
   }
 
   // ---------- Teclado ----------
+  const muda = (texto, u, id, dedo) => {
+    const t = crea('span', 'tecla muda', texto);
+    t.style.setProperty('--u', u);
+    if (id) { t.dataset.id = id; t.dataset.dedo = dedo; }
+    return t;
+  };
   function dibujarTeclado() {
-    const muda = (texto, u, id, dedo) => {
-      const t = crea('div', 'tecla muda', texto);
-      t.style.setProperty('--u', u);
-      if (id) { t.dataset.id = id; t.dataset.dedo = dedo; }
-      return t;
-    };
+    const equipo = Teclado.EQUIPOS[datos.equipo];
     const filas = Teclado.DISTRIBUCIONES[datos.teclado].filas.map((teclas, f) => {
       const fila = crea('div', 'fila');
       const hechas = teclas.map(([normal, alta], k) => {
@@ -38,16 +39,17 @@
         return t;
       });
       const [antes, despues] = [
-        [null, muda('Borrar', 2)],
-        [muda('Tab', 1.5), muda('Intro', 1.5)],
-        [muda('Bloq', 1.75), muda('', 1.25)],
-        [muda('Mayús', 1.6, 'mayus-izq', 0), muda('Mayús', 2.4, 'mayus-der', 7)]
+        [null, muda(equipo.borrar, 2)],
+        [muda(equipo.tab, 1.5), muda(equipo.intro, 1.5)],
+        [muda(equipo.bloq, 1.75), muda('', 1.25)],
+        [muda(equipo.mayus, 1.6, 'mayus-izq', 0), muda(equipo.mayus, 2.4, 'mayus-der', 7)]
       ][f];
       fila.append(...[antes, ...hechas, despues].filter(Boolean));
       return fila;
     });
     const ultima = crea('div', 'fila');
-    ultima.append(muda('', 4), muda('Espacio', 7, 'espacio', 'pulgar'), muda('', 4));
+    ultima.append(...equipo.izquierda.map(t => muda(...t)), muda('Espacio', equipo.espacio, 'espacio', 'pulgar'), ...equipo.derecha.map(t => muda(...t)));
+    $('teclado').classList.toggle('mac', datos.equipo === 'mac');
     $('teclado').replaceChildren(...filas, ultima);
   }
 
@@ -79,7 +81,7 @@
     if (paso.dedo === null) texto = 'Espacio, con cualquiera de los pulgares';
     else {
       const visible = paso.etiqueta.toUpperCase();
-      texto = (paso.mayus ? 'Mayús + ' : '') + `${visible}, con el ${Teclado.NOMBRES_DEDOS[paso.dedo]}`;
+      texto = (paso.mayus ? (datos.equipo === 'mac' ? 'Mayús (⇧) + ' : 'Mayús + ') : '') + `${visible}, con el ${Teclado.NOMBRES_DEDOS[paso.dedo]}`;
       if (pasos.length > 1) texto = tildePulsada ? 'Ahora ' + texto : `Para «${c}», primero ` + texto;
     }
     $('pista').textContent = mayusFijas ? 'Bloq Mayús está activado. Desactívalo para seguir.' : texto;
@@ -140,10 +142,7 @@
     medidores();
     marcarTecla();
     dibujarNiveles();
-    if (enfocar) {
-      entrada.focus({ preventScroll: true });
-      $('practica').scrollIntoView({ block: 'start' });
-    }
+    if (enfocar) { location.hash = 'practicar'; mostrar(true); }
     estado();
   }
 
@@ -249,7 +248,7 @@
       }
       return;
     }
-    if (document.activeElement === document.body && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key.length === 1 || e.key === 'Dead') && scrollY < 200)
+    if (!$('practica').hidden && document.activeElement === document.body && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key.length === 1 || e.key === 'Dead') && scrollY < 200)
       entrada.focus({ preventScroll: true });
   });
   $('seguir').onclick = () => empezar(nivel + 1, true);
@@ -408,47 +407,78 @@
   const vigia = new ResizeObserver(() => { if (datos.historial.length) dibujarGrafico(); });
   vigia.observe($('grafico'));
 
-  // ---------- Inicio ----------
-  for (const [id, d] of Object.entries(Teclado.DISTRIBUCIONES)) $('distribucion').append(new Option(d.nombre, id));
-  $('distribucion').onchange = e => {
-    datos.teclado = e.target.value;
-    guardar();
-    dibujarTeclado();
-    marcarTecla();
-  };
+  // ---------- Páginas ----------
+  // La dirección (#niveles, #avances...) dice qué página se ve; así funcionan los botones Atrás y Adelante.
+  function mostrar(enfocar) {
+    const paginas = [...document.querySelectorAll('[data-pagina]')];
+    const actual = paginas.find(p => '#' + p.dataset.pagina === location.hash) || paginas[0];
+    for (const p of paginas) p.hidden = p !== actual;
+    for (const a of document.querySelectorAll('nav a')) {
+      if (a.hash === '#' + actual.dataset.pagina) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    scrollTo(0, 0);
+    if (enfocar && actual === paginas[0]) (ej.terminado ? $('res-titulo') : entrada).focus({ preventScroll: true });
+  }
+  addEventListener('hashchange', () => mostrar(true));
 
-  const VOLUMENES = [[1, 'normal'], [1.6, 'alto'], [0, 'apagado'], [0.35, 'bajo']];
+  // ---------- Inicio ----------
   const TAMANOS = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
-  const volumen = () => VOLUMENES.findIndex(([v]) => v === datos.sonido);
+  const AJUSTES = [
+    ['equipo', 'equipo', Object.entries(Teclado.EQUIPOS).map(([id, e]) => [id, e.nombre, e.detalle, [...e.izquierda, ['', 3]]])],
+    ['teclado-idioma', 'teclado', Object.entries(Teclado.DISTRIBUCIONES).map(([id, d]) => [id, d.nombre])],
+    ['sonido', 'sonido', [[0, 'Apagado'], [0.35, 'Bajo'], [1, 'Normal'], [1.6, 'Alto']]]
+  ];
+  for (const [id, clave, opciones] of AJUSTES) {
+    const grupo = crea('div', 'opciones');
+    grupo.append(...opciones.map(([valor, nombre, detalle, teclas]) => {
+      const opcion = crea('label', 'opcion ' + valor);
+      const radio = crea('input');
+      Object.assign(radio, { type: 'radio', name: clave, value: valor, id: `${id}-${valor}` });
+      radio.onchange = () => {
+        datos[clave] = valor;
+        guardar();
+        aplicarAjustes();
+        if (clave === 'sonido') Sonido.tecla(true, valor);
+      };
+      opcion.append(radio, crea('b', '', nombre));
+      if (detalle) opcion.append(crea('small', '', detalle));
+      if (teclas) {
+        const fila = crea('span', 'fila');
+        fila.ariaHidden = 'true';
+        fila.append(...teclas.map(t => muda(...t)));
+        opcion.append(fila);
+      }
+      return opcion;
+    }));
+    $(id).append(grupo);
+  }
   function aplicarAjustes() {
-    if (volumen() < 0) datos.sonido = 1;
+    for (const [id, clave, opciones] of AJUSTES) {
+      if (!opciones.some(([valor]) => valor === datos[clave])) datos[clave] = Avances.vacio()[clave];
+      $(`${id}-${datos[clave]}`).checked = true;
+    }
     if (!TAMANOS.includes(datos.letra)) datos.letra = 1;
-    $('sonido').textContent = 'Sonido: ' + VOLUMENES[volumen()][1];
-    $('texto').style.setProperty('--letra', datos.letra);
+    document.body.style.setProperty('--letra', datos.letra);
     $('letra-menos').disabled = datos.letra === TAMANOS[0];
     $('letra-mas').disabled = datos.letra === TAMANOS.at(-1);
+    dibujarTeclado();
+    if (ej) marcarTecla();
   }
-  const ajustar = (id, cambio) => {
-    // Con el ratón el foco sigue en la hoja: se puede ajustar y seguir escribiendo.
-    $(id).onmousedown = e => e.preventDefault();
-    $(id).onclick = () => { cambio(); guardar(); aplicarAjustes(); };
+  for (const [id, paso] of [['letra-menos', -1], ['letra-mas', 1]]) $(id).onclick = () => {
+    datos.letra = TAMANOS[TAMANOS.indexOf(datos.letra) + paso];
+    guardar();
+    aplicarAjustes();
   };
-  ajustar('sonido', () => {
-    datos.sonido = VOLUMENES[(volumen() + 1) % VOLUMENES.length][0];
-    Sonido.tecla(true, datos.sonido);
-  });
-  ajustar('letra-menos', () => { datos.letra = TAMANOS[TAMANOS.indexOf(datos.letra) - 1]; });
-  ajustar('letra-mas', () => { datos.letra = TAMANOS[TAMANOS.indexOf(datos.letra) + 1]; });
+
   dibujarMano('mano-izq', [0, 1, 2, 3]);
   dibujarMano('mano-der', [7, 6, 5, 4], true);
 
   function iniciar() {
     aplicarAjustes();
-    if (!Teclado.DISTRIBUCIONES[datos.teclado]) datos.teclado = 'latam';
-    $('distribucion').value = datos.teclado;
-    dibujarTeclado();
     empezar(Math.max(0, NIVELES.findIndex(n => n.id === datos.actual)), false);
     dibujarAvances();
   }
   iniciar();
+  mostrar(false);
 }
