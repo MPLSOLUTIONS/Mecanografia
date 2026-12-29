@@ -27,7 +27,7 @@ header select{margin-left:6px;padding:0 10px}
 .texto{font:clamp(20px,2.7vw,26px)/1.55 "Courier Prime","Courier New",monospace}
 .palabra{display:inline-block;white-space:pre}
 .texto i{font-style:normal;color:#5d6a64;white-space:pre-wrap}
-.texto .bien{color:var(--negro);font-weight:700}
+.texto .bien{color:#2c7a4b;font-weight:700}
 .texto .falla{color:var(--falla);background:var(--rosa);text-decoration:underline;text-underline-offset:5px}
 .texto .ahora{background:var(--fuerte);color:var(--negro)}
 .texto .ahora.falla{background:#f7bcc6;color:var(--negro);text-decoration:none}
@@ -44,7 +44,7 @@ dl div{display:flex;flex-direction:column-reverse}
 .hoja :focus-visible{outline-color:var(--negro)}
 
 .rodillo{height:26px;border-radius:6px;background:linear-gradient(#dcebe3,#bcd8ca 45%,#abcbbb);box-shadow:0 6px 0 var(--hondo)}
-.cubierta{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;align-items:center;gap:12px;padding:20px 0 14px}
+.cubierta{display:grid;grid-template-columns:repeat(3,104px) minmax(0,1fr);align-items:center;gap:12px;padding:20px 0 14px}
 .carrete{width:104px;height:104px;border-radius:50%;background:var(--tecla);border:7px solid var(--hondo);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 .carrete b{font-size:24px;font-variant-numeric:tabular-nums}.carrete span{font-size:13px}
 .pista{text-align:center;font-size:clamp(16px,2.3vw,20px);line-height:1.35}
@@ -95,10 +95,12 @@ ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;f
 .ayuda{color:var(--gris);margin-bottom:12px}
 #errores-avances{margin-bottom:36px}
 #borrar{margin-top:24px}
+#copia{margin-top:36px}
+#aviso-copia{margin-top:12px}
 dialog{max-width:min(460px,calc(100vw - 32px));border:0;border-radius:12px;padding:24px;background:var(--fondo);color:var(--tinta)}
 dialog::backdrop{background:#0008}
 @media(max-width:600px){
   .hoja{width:94%}.tecla small{display:none}.tecla{border-radius:5px}.tecla.muda{font-size:0}
-  .cubierta{grid-template-columns:86px minmax(0,1fr) 86px;gap:8px}.carrete{width:86px;height:86px;border-width:5px}.carrete b{font-size:20px}
+  .cubierta{grid-template-columns:repeat(3,86px);justify-content:center;gap:12px}.pista{grid-column:1/-1}.carrete{width:86px;height:86px;border-width:5px}.carrete b{font-size:20px}
   h1{flex-basis:100%}nav{margin-right:auto}table{font-size:13px}
 }
