@@ -18,8 +18,32 @@
     { id: 'numeros', nombre: 'Números', nuevas: '0123456789', tipo: 'numeros', precision: 93, ppm: 20 },
     { id: 'combinaciones', nombre: 'Combinaciones frecuentes', nuevas: '', muestra: 'que ción str rr ll', tipo: 'combinaciones', precision: 93, ppm: 21 },
     { id: 'teclado', nombre: 'Todo el teclado', nuevas: '', muestra: 'Letras, números y signos juntos', tipo: 'mezcla', precision: 93, ppm: 22 },
-    { id: 'frases', etapa: 'Frases típicas', nombre: 'Frases', nuevas: '', muestra: 'Todo el teclado', tipo: 'frases', precision: 94, ppm: 28 },
-    { id: 'textos', etapa: 'Frases más largas', nombre: 'Textos largos', nuevas: '', muestra: 'Todo el teclado', tipo: 'textos', precision: 95, ppm: 35 }
+    { id: 'dia', etapa: 'Frases típicas', nombre: 'Frases del día a día', nuevas: '', muestra: 'Frases cortas', tipo: 'frases', precision: 94, ppm: 24 },
+    { id: 'trabajo', nombre: 'Mensajes de trabajo', nuevas: '', muestra: 'Correos de oficina', tipo: 'frases', precision: 94, ppm: 26 },
+    { id: 'refranes', nombre: 'Refranes', nuevas: '', muestra: 'Dichos populares', tipo: 'frases', precision: 94, ppm: 27 },
+    { id: 'frases', nombre: 'Frases', nuevas: '', muestra: 'Todo el teclado', tipo: 'frases', precision: 94, ppm: 28 },
+    { id: 'viajes', etapa: 'Clases por tema', nombre: 'Viajes', nuevas: '', muestra: 'Rutas, hoteles y aeropuertos', tipo: 'frases', precision: 94, ppm: 28 },
+    { id: 'cocina', nombre: 'Cocina', nuevas: '', muestra: 'Recetas y consejos', tipo: 'frases', precision: 94, ppm: 28 },
+    { id: 'deportes', nombre: 'Deportes', nuevas: '', muestra: 'Partidos y entrenamiento', tipo: 'frases', precision: 94, ppm: 28 },
+    { id: 'naturaleza', nombre: 'Naturaleza y animales', nuevas: '', muestra: 'Bosques, mares y especies', tipo: 'frases', precision: 94, ppm: 29 },
+    { id: 'ciencia', nombre: 'Ciencia y espacio', nuevas: '', muestra: 'Planetas, luz y experimentos', tipo: 'frases', precision: 94, ppm: 29 },
+    { id: 'historia', nombre: 'Historia', nuevas: '', muestra: 'Pueblos, inventos y fechas', tipo: 'frases', precision: 94, ppm: 29 },
+    { id: 'geografia', nombre: 'Geografía', nuevas: '', muestra: 'Países, ríos y montañas', tipo: 'frases', precision: 94, ppm: 30 },
+    { id: 'tecnologia', nombre: 'Tecnología', nuevas: '', muestra: 'Equipos, claves y programas', tipo: 'frases', precision: 94, ppm: 30 },
+    { id: 'salud', nombre: 'Salud y bienestar', nuevas: '', muestra: 'Descanso, postura y hábitos', tipo: 'frases', precision: 94, ppm: 30 },
+    { id: 'arte', nombre: 'Arte, música y cine', nuevas: '', muestra: 'Canciones, cuadros y películas', tipo: 'frases', precision: 94, ppm: 31 },
+    { id: 'dinero', nombre: 'Dinero y compras', nuevas: '', muestra: 'Cuentas, ofertas y ahorro', tipo: 'frases', precision: 94, ppm: 31 },
+    { id: 'largas', etapa: 'Frases y textos largos', nombre: 'Frases largas', nuevas: '', muestra: 'Una idea tras otra, sin pausa', tipo: 'frases', precision: 94, ppm: 31 },
+    { id: 'textos', nombre: 'Textos largos', nuevas: '', muestra: 'Todo el teclado', tipo: 'textos', precision: 95, ppm: 35 },
+    { id: 'correos', nombre: 'Correos completos', nuevas: '', muestra: 'Saludo, mensaje y despedida', tipo: 'textos', precision: 95, ppm: 35 },
+    { id: 'cuentos', nombre: 'Cuentos breves', nuevas: '', muestra: 'Historias de un párrafo', tipo: 'textos', precision: 95, ppm: 36 },
+    { id: 'noticias', nombre: 'Noticias', nuevas: '', muestra: 'Notas inventadas, con estilo de diario', tipo: 'textos', precision: 95, ppm: 37 },
+    { id: 'clasicos', nombre: 'Clásicos', nuevas: '', muestra: 'Versos de grandes autores', tipo: 'textos', precision: 95, ppm: 38 },
+    { id: 'ortografia', etapa: 'Frases complicadas', nombre: 'Palabras que se confunden', nuevas: '', muestra: 'hay, ahí y ay; tubo y tuvo', tipo: 'frases', precision: 95, ppm: 38 },
+    { id: 'trabalenguas', nombre: 'Trabalenguas y palabras difíciles', nuevas: '', muestra: 'Repeticiones y palabras largas', tipo: 'frases', precision: 95, ppm: 40 },
+    { id: 'todo', nombre: 'Frases con todo', nuevas: '', muestra: 'Cifras, signos y nombres', tipo: 'frases', precision: 95, ppm: 45 },
+    { id: 'exigentes', nombre: 'Textos exigentes', nuevas: '', muestra: 'Párrafos largos con citas y cifras', tipo: 'textos', precision: 96, ppm: 50 },
+    { id: 'ritmo', nombre: 'Ritmo final', nuevas: '', muestra: 'Textos fluidos a toda velocidad', tipo: 'textos', precision: 96, ppm: 60 }
   ];
 
   const PALABRAS = `
@@ -79,22 +103,6 @@ Bolivia Argentina Atacama Patagonia Europa África Asia Kenia Zaragoza Yucatán 
     'Mezcla 200 g de azúcar y 3 yemas.', 'El examen (de 45 minutos) empieza ya.', '¿Quién dejó 8 cajas en el jardín?',
     'Sofía leyó 5 libros; Bruno, ninguno.', 'Taxi 731: espera en la calle Oxígeno 26.', 'Año nuevo: ¡faltan 10, 9, 8, 7...!'
   ];
-  const FRASES = [
-    'La práctica diaria vale más que una tarde entera de esfuerzo.', 'Mantén las muñecas rectas y los hombros relajados.',
-    'El mar estaba tranquilo y las gaviotas dormían sobre las rocas.', 'Mi abuela guarda las recetas en una caja de zapatos.',
-    'Escribe despacio al principio; la velocidad llega sola.', '¿Has visto cómo cambia la luz al final del día?',
-    'El panadero abre la tienda antes de que salga el sol.', 'Un buen libro puede acompañarte toda la vida.',
-    'Mira la pantalla y confía en la memoria de tus dedos.', 'Quien viaja sin prisa descubre caminos que no salen en el mapa.',
-    'La lluvia golpeaba el techo mientras preparábamos el té.', 'Nadie recuerda quién plantó el viejo nogal de la plaza.',
-    'Cada error te muestra qué tecla necesita más atención.', 'El gato saltó la muralla y desapareció entre los jazmines.'
-  ];
-  const TEXTOS = [
-    'En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.',
-    'El valle despertó cubierto de niebla. Desde la ventana apenas se veían los álamos del camino, y el ruido del río parecía venir de todas partes. Esperamos una hora, con el café en la mano, hasta que el sol abrió un claro entre los cerros.',
-    'Aprender a escribir sin mirar el teclado se parece a tocar un instrumento. Al comienzo cada movimiento exige atención, pero con los días los dedos encuentran su lugar y la mente queda libre para pensar en las palabras.',
-    'La biblioteca del pueblo tenía un solo salón y una estufa a leña. En invierno los niños llegaban temprano para sentarse cerca del fuego, y don Ernesto, el bibliotecario, leía en voz alta historias de barcos, desiertos y ciudades lejanas.',
-    'Cuando el tren se detuvo, nadie bajó. Afuera solo había un andén vacío, un reloj parado a las cinco y un perro que miraba las ventanas una por una, como si buscara a alguien que había prometido volver.'
-  ];
 
   const elegir = (lista, azar) => lista[Math.floor(azar() * lista.length)];
 
@@ -144,8 +152,10 @@ Bolivia Argentina Atacama Patagonia Europa África Asia Kenia Zaragoza Yucatán 
       return sinRepetir(Object.entries(COMBINACIONES), 4, azar)
         .map(([c, palabras]) => [c, c, ...sinRepetir(palabras.split(' '), 4, azar)].join(' ')).join(' ');
     if (nivel.tipo === 'mezcla') return sinRepetir(MEZCLA, 4, azar).join(' ');
-    if (nivel.tipo === 'frases') return sinRepetir(FRASES, 3, azar).join(' ');
-    if (nivel.tipo === 'textos') return elegir(TEXTOS, azar);
+    if (nivel.tipo === 'frases' || nivel.tipo === 'textos') {
+      const [cuantos, lista] = Textos[nivel.id];
+      return sinRepetir(lista, cuantos, azar).join(' ');
+    }
 
     const { conNuevas, resto } = palabrasDe(i);
     const total = 22;

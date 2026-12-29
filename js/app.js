@@ -14,8 +14,6 @@
   let nivel, ej, letras = [], reloj, tildePulsada = false, mayusFijas = false, resultadoEn = 0;
 
   function guardar() {
-    // Lo ya abierto sigue abierto aunque después se agreguen niveles antes.
-    datos.abiertos = NIVELES.filter((n, i) => Avances.abierto(datos, NIVELES, i)).map(n => n.id);
     if (!Avances.guardar(almacen, datos))
       $('aviso-guardado').textContent = 'Este navegador no permite guardar datos: tus avances se perderán al cerrar la página.';
   }
@@ -187,17 +185,18 @@
     const falta = [r.precision < n.precision && `${n.precision} % de precisión`, r.ppm < n.ppm && `${n.ppm} ppm`].filter(Boolean);
     $('res-detalle').textContent = ok
       ? (record ? 'Es tu mejor velocidad en este nivel.' : '')
-      : `Para pasar te falta llegar a ${falta.join(' y a ')}.`;
-    const siguiente = !ultimo && Avances.abierto(datos, NIVELES, nivel + 1);
-    $('seguir').hidden = !siguiente;
-    $('seguir').textContent = siguiente ? `Ir al nivel ${nivel + 2}` : '';
-    $('repetir').classList.toggle('principal', !siguiente);
+      : `Para superarlo te falta llegar a ${falta.join(' y a ')}.`;
+    const avanza = ok && !ultimo;
+    $('seguir').hidden = ultimo;
+    $('seguir').textContent = `Ir al nivel ${nivel + 2}`;
+    $('seguir').classList.toggle('principal', avanza);
+    $('repetir').classList.toggle('principal', !avanza);
     $('ejercicio').hidden = true;
     $('resultado').hidden = false;
     // El foco va al título: así una tecla de más no pulsa un botón. Intro continúa.
     resultadoEn = performance.now();
     $('res-titulo').focus({ preventScroll: true });
-    $('pista').textContent = ok && siguiente ? 'Pulsa Intro para seguir' : 'Pulsa Intro para repetir';
+    $('pista').textContent = avanza ? 'Pulsa Intro para seguir' : 'Pulsa Intro para repetir';
     dibujarNiveles();
     dibujarAvances();
   }
@@ -235,7 +234,7 @@
     if (ej.terminado) {
       if (e.key === 'Enter' && !e.repeat && document.activeElement === $('res-titulo') && performance.now() - resultadoEn > 400) {
         e.preventDefault();
-        ($('seguir').hidden ? $('repetir') : $('seguir')).click();
+        $('resultado').querySelector('.principal').click();
       }
       return;
     }
@@ -248,15 +247,13 @@
   // ---------- Niveles ----------
   function dibujarNiveles() {
     $('lista').replaceChildren(...NIVELES.flatMap((n, i) => {
-      const abierto = Avances.abierto(datos, NIVELES, i);
       const mejor = datos.niveles[n.id];
       const b = crea('button');
-      b.disabled = !abierto;
       if (i === nivel) b.setAttribute('aria-current', 'true');
       const medio = crea('span');
       medio.append(crea('b', '', n.nombre), crea('small', '', `${n.muestra || [...n.nuevas].join(' ')} · ${n.precision} % y ${n.ppm} ppm`));
       const marca = crea('span', 'marca');
-      marca.append(crea('strong', '', mejor?.superado ? 'Superado' : i === nivel ? 'En práctica' : abierto ? 'Disponible' : 'Bloqueado'));
+      marca.append(crea('strong', '', mejor?.superado ? 'Superado' : i === nivel ? 'En práctica' : ''));
       if (mejor) marca.append(`Mejor: ${mejor.ppm} ppm`);
       b.append(crea('span', 'num', i + 1), medio, marca);
       b.onclick = () => empezar(i, true);
@@ -408,8 +405,7 @@
     if (!Teclado.DISTRIBUCIONES[datos.teclado]) datos.teclado = 'latam';
     $('distribucion').value = datos.teclado;
     dibujarTeclado();
-    const i = Math.max(0, NIVELES.findIndex(n => n.id === datos.actual));
-    empezar(Avances.abierto(datos, NIVELES, i) ? i : 0, false);
+    empezar(Math.max(0, NIVELES.findIndex(n => n.id === datos.actual)), false);
     dibujarAvances();
   }
   iniciar();
