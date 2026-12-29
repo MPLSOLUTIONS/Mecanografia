@@ -90,9 +90,11 @@ th:nth-child(n+3),td:nth-child(n+3){text-align:right}
 /* Precisión: menos de 80, de 80 a 89, de 90 a 99 y 100 % */
 .nota{--p-rojo:#f8bcbc;--p-amarillo:#fbe59a;--p-claro:#d3f0cf;--p-verde:#5cc489;color:#26332d;border-radius:6px;padding:1px 8px}
 .baja{background:var(--p-rojo)}.media{background:var(--p-amarillo)}.buena{background:var(--p-claro)}.perfecta{background:var(--p-verde)}
-.errores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 36px;margin-top:14px}
+.errores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 48px;margin-top:22px}
 h4{margin:0 0 6px;font-size:15px}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-variant-numeric:tabular-nums}
+.letras{max-width:560px}.letras th:nth-child(2),.letras td:nth-child(2){text-align:right}
+.letras th{vertical-align:bottom}.letras td{padding-block:5px}.letras td:first-child{font-weight:700}
+caption{text-align:left}
 .ayuda{color:var(--gris);margin-bottom:12px}
 #errores-avances{margin-bottom:36px}
 #borrar{margin-top:24px}

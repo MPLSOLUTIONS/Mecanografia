@@ -284,19 +284,23 @@
   };
   const fechaCorta = f => new Date(f).toLocaleDateString('es', { day: 'numeric', month: 'short' });
 
-  function dibujarErrores(id, letras) {
-    const filas = Avances.peores(letras).slice(0, 8).map(([c, [veces, mal]]) => {
-      const li = crea('li');
-      li.append(crea('b', color(Math.floor(100 * (veces - mal) / veces)), c === ' ' ? 'espacio' : c), ` ${mal} de ${veces}`);
-      return li;
-    });
-    $(id).replaceChildren(...(filas.length ? filas : [crea('li', '', 'Sin errores')]));
+  function dibujarErrores(id, letras, max) {
+    const peores = Avances.peores(letras).slice(0, max);
+    if (!peores.length) { $(id).replaceChildren(crea('caption', '', 'Sin errores')); return; }
+    $(id).innerHTML = '<thead><tr><th>Letra</th><th>Errores</th><th>Veces que apareció</th><th>Aciertos</th></tr></thead><tbody></tbody>';
+    $(id).tBodies[0].append(...peores.map(([c, [veces, mal]]) => {
+      const aciertos = Math.floor(100 * (veces - mal) / veces);
+      const tr = crea('tr');
+      tr.append(crea('td', '', c === ' ' ? 'espacio' : c), crea('td', '', mal), crea('td', '', veces), crea('td'));
+      tr.lastChild.append(crea('span', color(aciertos), aciertos + ' %'));
+      return tr;
+    }));
   }
 
   function dibujarAvances() {
     const h = datos.historial;
-    dibujarErrores('errores-general', datos.letras);
-    dibujarErrores('errores-avances', datos.letras);
+    dibujarErrores('errores-general', datos.letras, 10);
+    dibujarErrores('errores-avances', datos.letras, 10);
     $('sin-datos').hidden = h.length > 0;
     $('con-datos').hidden = !h.length;
     if (!h.length) return;

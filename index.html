@@ -29,11 +29,11 @@
       <h3 id="res-titulo" tabindex="-1"></h3>
       <dl id="res-datos"></dl>
       <p id="res-detalle"></p>
-      <div class="errores">
-        <div><h4>Errores por letra en esta sesión</h4><ul id="errores-sesion"></ul></div>
-        <div><h4>Errores por letra en general</h4><ul id="errores-general"></ul></div>
-      </div>
       <div class="botones"><button id="seguir" class="principal"></button><button id="repetir">Repetir</button></div>
+      <div class="errores">
+        <div><h4>Errores por letra en esta sesión</h4><table class="letras" id="errores-sesion"></table></div>
+        <div><h4>Errores por letra en general (10 primeras)</h4><table class="letras" id="errores-general"></table></div>
+      </div>
     </div>
   </div>
   <div class="rodillo" aria-hidden="true"></div>
@@ -61,9 +61,8 @@
     <dl class="cifras" id="cifras"></dl>
     <h3>Velocidad en tus últimos ejercicios (ppm)</h3>
     <div class="grafico"><svg id="grafico" role="img"></svg></div>
-    <h3>Letras con más errores</h3>
-    <p class="ayuda">Veces que fallaste cada letra, de las veces que apareció.</p>
-    <ul id="errores-avances"></ul>
+    <h3>Las 10 letras con más errores</h3>
+    <table class="letras" id="errores-avances"></table>
     <h3>Ejercicios recientes</h3>
     <table><thead><tr><th>Fecha</th><th>Nivel</th><th>ppm</th><th>Precisión</th><th>Completado</th></tr></thead><tbody id="recientes"></tbody></table>
     <button id="borrar">Borrar indicadores</button>
