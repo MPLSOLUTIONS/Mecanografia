@@ -36,3 +36,5 @@ No hay que instalar ni compilar nada.
 ## Pruebas
 
 Con Node 22 o posterior: `npm test`
+
+Al cambiar un archivo de `js/` o `estilos.css`, las pruebas indican la nueva versión (`?v=...`) que hay que poner en `index.html`. Sin eso, el navegador podría mezclar archivos nuevos con otros que ya tenía guardados.
