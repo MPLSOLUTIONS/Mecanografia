@@ -33,15 +33,28 @@ test('las tildes son dos pulsaciones y cambian con la distribución', () => {
   assert.equal(Teclado.pulsaciones('latam', 'ñ').length, 1);
 });
 
-test('mide velocidad y precisión, y no avanza con un error', () => {
+test('un error avanza, se puede borrar y sigue contando en la precisión', () => {
   const e = Motor.crear('hola mundo');
+  e.borrar(0); // al principio no hay nada que borrar
+  assert.equal(e.pos, 0);
   let t = 0;
   assert.equal(e.escribir('x', t), false);
-  assert.equal(e.escribir('z', t), false);
+  assert.equal(e.pos, 1);
+  assert.ok(e.malas.has(0));
+  e.borrar(t);
   assert.equal(e.pos, 0);
-  for (const c of 'hola mundo') e.escribir(c, t += 1200);
+  assert.equal(e.malas.size, 0);
+  for (const c of 'hola mundo') assert.ok(e.escribir(c, t += 1200));
   assert.ok(e.terminado);
   assert.deepEqual(e.medir(t + 99999), { segundos: 12, ppm: 10, precision: 90 });
+});
+
+test('las letras sin corregir no suman velocidad', () => {
+  const e = Motor.crear('hola mundo');
+  let t = 0;
+  for (const c of 'xxxxx') e.escribir(c, t += 1000);
+  assert.equal(e.medir(t).ppm, 0);
+  assert.equal(e.medir(t).precision, 0);
 });
 
 test('las pausas largas cuentan como cinco segundos', () => {

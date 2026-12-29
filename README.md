@@ -11,6 +11,7 @@ Abre `index.html` en el navegador. No hay que instalar ni compilar nada.
 - `js/niveles.js`: niveles, metas, palabras y textos.
 - `js/teclado.js`: distribuciones latinoamericana y de España, y el dedo de cada tecla.
 - `js/motor.js`: cálculo de velocidad y precisión.
+- `js/sonido.js`: sonido de las teclas.
 - `js/avances.js`: avances guardados en `localStorage`.
 - `js/app.js`: pantalla.
 

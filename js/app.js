@@ -82,7 +82,7 @@
     const e = letras[i];
     if (!e) return;
     const clases = [i < ej.pos ? 'bien' : i === ej.pos ? 'ahora' : ''];
-    if (ej.conError.has(i)) clases.push('falla');
+    if (ej.malas.has(i)) clases.push('falla');
     e.className = clases.join(' ').trim();
   }
 
@@ -94,7 +94,7 @@
 
   function estado() {
     $('estado').textContent = document.activeElement === entrada
-      ? (ej.empezado ? 'Pulsa Esc para empezar de nuevo.' : 'Escribe para empezar. Si te equivocas, pulsa la tecla correcta y sigue.')
+      ? (ej.malas.has(ej.pos - 1) ? 'Pulsa Borrar para corregir la letra en rojo.' : ej.empezado ? 'Pulsa Esc para empezar de nuevo.' : 'Escribe para empezar. Si te equivocas, pulsa Borrar para corregir.')
       : 'Haz clic en la hoja para escribir.';
   }
 
@@ -138,14 +138,26 @@
     if (c === '\n') return;
     const primera = !ej.empezado;
     const i = ej.pos;
-    ej.escribir(c, performance.now());
+    Sonido.tecla(ej.escribir(c, performance.now()));
     tildePulsada = false;
-    if (primera) { reloj = setInterval(medidores, 500); estado(); }
-    pintar(i);
+    if (primera) { reloj = setInterval(medidores, 500); }
+    actualizar(i);
+    if (ej.terminado) terminar();
+  }
+
+  function retroceder() {
+    const i = ej.pos;
+    ej.borrar(performance.now());
+    tildePulsada = false;
+    actualizar(i);
+  }
+
+  function actualizar(antes) {
+    pintar(antes);
     pintar(ej.pos);
     medidores();
     marcarTecla();
-    if (ej.terminado) terminar();
+    estado();
   }
 
   function terminar() {
@@ -189,6 +201,8 @@
   function leer(final) {
     const v = entrada.value.normalize('NFC');
     const nuevo = v.startsWith(leido) ? v.slice(leido.length) : '';
+    // shortcut: en teclados de celular solo se puede borrar dentro de la palabra en curso; ampliar si se practica en celular
+    if (leido.startsWith(v)) for (let k = v.length; k < leido.length; k++) retroceder();
     if (!final && /[´`¨^~]$/.test(v)) return; // tilde a la espera de su letra
     leido = v;
     if (final) vaciarEntrada();
@@ -203,6 +217,7 @@
   entrada.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); empezar(nivel, true); return; }
     if (e.repeat && e.key.length === 1) { e.preventDefault(); return; }
+    if (e.key === 'Backspace' && !e.isComposing) { e.preventDefault(); retroceder(); return; }
     if (e.key === 'Dead') { tildePulsada = true; marcarTecla(); }
   });
   document.addEventListener('keydown', e => {
