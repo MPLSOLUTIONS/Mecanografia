@@ -2,8 +2,12 @@
 (function (g) {
   const CLAVE = 'mecanografia.v1';
   const vacio = () => ({ teclado: 'latam', actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, abiertos: [], historial: [], letras: {}, semanas: {} });
-  // Antes de guardar `abiertos`, Frases se abría al superar Números.
-  const completar = d => ({ ...vacio(), abiertos: d.niveles?.numeros?.superado ? ['frases'] : [], ...d });
+  // Antes de guardar `abiertos`, Frases se abría al superar Números, y Textos largos al superar Frases.
+  const completar = d => ({
+    ...vacio(),
+    abiertos: [['numeros', 'frases'], ['frases', 'textos']].filter(([antes]) => d.niveles?.[antes]?.superado).map(([, id]) => id),
+    ...d
+  });
 
   function cargar(almacen) {
     try {

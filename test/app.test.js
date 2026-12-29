@@ -86,6 +86,8 @@ test('un nivel ya abierto sigue abierto aunque se agreguen niveles antes', () =>
   assert.equal(abre(viejo, 'combinaciones'), true);
   assert.equal(abre(viejo, 'teclado'), false);
   assert.equal(abre(viejo, 'frases'), true);
+  assert.equal(abre(viejo, 'textos'), false);
+  assert.equal(abre(cargar({ niveles: { frases: { superado: true } } }), 'textos'), true);
   const nuevo = cargar({ niveles: { numeros: { superado: true } }, abiertos: ['numeros'] });
   assert.equal(abre(nuevo, 'frases'), false);
 });
