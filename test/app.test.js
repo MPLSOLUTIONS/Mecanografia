@@ -154,3 +154,14 @@ test('acepta copias del formato anterior y rechaza archivos que no son una copia
   for (const malo of ['', 'hola', 'null', '[]', '{}', '{"historial":[{}]}', '{"historial":[],"letras":{"a":3}}', '{"historial":[],"semanas":{"x":{}}}'])
     assert.equal(Avances.leerCopia(malo), null, malo);
 });
+
+test('index.html pide la versión actual de los archivos, para que el navegador no los mezcle con los que guardó antes', () => {
+  const { readFileSync } = require('node:fs');
+  const leer = f => readFileSync(`${__dirname}/../${f}`, 'utf8');
+  const rutas = [...leer('index.html').matchAll(/(?:src|href)="((?:js\/|estilos)[^"?]*)(?:\?v=(\w*))?"/g)];
+  assert.equal(rutas.length, 8);
+  const suma = require('node:crypto').createHash('sha256');
+  for (const [, ruta] of rutas) suma.update(leer(ruta));
+  const version = suma.digest('hex').slice(0, 8);
+  for (const [, ruta, v] of rutas) assert.equal(v, version, `${ruta}: en index.html, cambia todas las versiones a ?v=${version}`);
+});
