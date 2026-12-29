@@ -1,10 +1,25 @@
 # Práctica de mecanografía
 
-App web en español para practicar mecanografía. Tiene quince niveles que se desbloquean al alcanzar una precisión y una velocidad, y guarda los avances en el navegador.
+App web en español para practicar mecanografía y aprender a escribir sin mirar el teclado.
 
-## Usarla
+**Abrir la app: https://mplsolutions.github.io/Mecanografia/**
 
-Abre `index.html` en el navegador. No hay que instalar ni compilar nada.
+## Qué hace
+
+- Tiene quince niveles, desde las primeras teclas hasta textos largos. Cada uno se abre al alcanzar la precisión y la velocidad que pide el anterior.
+- Muestra en pantalla la tecla que toca y el dedo que corresponde, en teclado latinoamericano o de España.
+- Suena distinto cuando aciertas y cuando te equivocas, y permite borrar para corregir.
+- Muestra tu velocidad, tu precisión y las letras en que más fallas.
+
+Los avances se guardan en el navegador que uses, sin cuentas. No pasan a otro navegador ni a otro computador, y se pierden si borras los datos de navegación. La versión web y la copia descargada guardan avances por separado.
+
+## Abrirla desde tu computador
+
+1. En GitHub, pulsa **Code** y luego **Download ZIP**.
+2. Descomprime el archivo.
+3. Haz doble clic en `index.html`.
+
+No hay que instalar ni compilar nada.
 
 ## Archivos
 
