@@ -49,6 +49,17 @@
   const peores = letras => Object.entries(letras).filter(([, [, mal]]) => mal)
     .sort(([, a], [, b]) => b[1] - a[1] || a[0] - b[0]);
 
+  // El historial repartido por sección. Una sección va desde el nivel que trae `etapa` hasta la siguiente.
+  function porEtapa(historial, niveles) {
+    const etapas = [], de = {};
+    for (const n of niveles) {
+      if (n.etapa) etapas.push({ etapa: n.etapa, serie: [] });
+      de[n.id] = etapas.at(-1);
+    }
+    for (const x of historial) de[x.nivel]?.serie.push(x);
+    return etapas;
+  }
+
   // Los indicadores parten de cero; los niveles y los ajustes se conservan.
   function borrarIndicadores(d) {
     const { ejercicios, segundos, mejor, historial, letras, semanas } = vacio();
@@ -72,5 +83,5 @@
     } catch { return null; }
   }
 
-  g.Avances = { vacio, cargar, guardar, registrar, peores, borrarIndicadores, leerCopia };
+  g.Avances = { vacio, cargar, guardar, registrar, peores, porEtapa, borrarIndicadores, leerCopia };
 })(globalThis);
