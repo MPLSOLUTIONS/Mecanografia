@@ -374,7 +374,7 @@
       });
   };
 
-  // Una línea por ejercicio en cuatro tramos de `paso` desde `piso`. Al pasar el puntero, cada punto dice su fecha y su valor.
+  // Una línea por ejercicio en cuatro tramos de `paso` desde `piso`. Al pasar el puntero se ve el valor del punto más cercano.
   function linea(svg, serie, campo, unidad, piso, paso) {
     const ancho = svg.clientWidth, alto = svg.clientHeight;
     if (!ancho) return;
@@ -400,15 +400,26 @@
       ns('text', { x: izq, y: alto - 6 }, fechaCorta(serie[0].fecha)),
       ns('text', { x: ancho - der, y: alto - 6, 'text-anchor': 'end' }, fechaCorta(fin.fecha)));
     partes.push(...serie.map((s, i) => {
-      const g = ns('g', { class: 'punto' });
-      g.append(ns('title', {}, `${fechaCorta(s.fecha)}, ${nombreNivel(s.nivel)}: ${s[campo]} ${unidad}`),
-        ns('rect', { x: x(i) - tramo / 2, y: 0, width: tramo, height: alto, fill: 'transparent' }),
-        ns('circle', { cx: x(i), cy: y(s[campo]), r: 5, fill: 'var(--acento)' }));
+      const g = ns('g', { class: 'punto' }), aviso = ns('g', { class: 'aviso' }), px = x(i), py = y(s[campo]);
+      // El texto va hacia el lado y la altura donde hay espacio.
+      const lugar = px < ancho / 3 ? 'start' : px > ancho * 2 / 3 ? 'end' : 'middle';
+      const ty = py < alto / 2 ? py + 30 : py - 35;
+      aviso.append(ns('line', { x1: px, x2: px, y1: arriba, y2: alto - abajo, stroke: 'var(--acento)', 'stroke-opacity': .4 }),
+        ns('circle', { cx: px, cy: py, r: 5, fill: 'var(--acento)' }),
+        ns('text', { class: 'valor', x: px, y: ty, 'text-anchor': lugar }, `${s[campo]} ${unidad}`),
+        ns('text', { x: px, y: ty + 17, 'text-anchor': lugar }, `${fechaCorta(s.fecha)}, ${nombreNivel(s.nivel)}`));
+      g.append(ns('rect', { x: px - tramo / 2, y: 0, width: tramo, height: alto, fill: 'transparent' }), aviso);
       return g;
     }));
     svg.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
     svg.setAttribute('aria-label', `Últimos ${serie.length} ejercicios. El primero: ${serie[0][campo]} ${unidad}. El más reciente: ${fin[campo]} ${unidad}.`);
     svg.replaceChildren(...partes);
+    // El recuadro se ajusta al texto, que solo se puede medir ya dibujado.
+    for (const aviso of svg.querySelectorAll('.aviso')) {
+      const [a, b] = [...aviso.querySelectorAll('text')].map(t => t.getBBox());
+      const x = Math.min(a.x, b.x);
+      aviso.querySelector('text').before(ns('rect', { x: x - 8, y: a.y - 4, width: Math.max(a.x + a.width, b.x + b.width) - x + 16, height: b.y + b.height - a.y + 8, rx: 8 }));
+    }
   }
   const pasoPpm = serie => [5, 10, 20, 50].find(p => Math.max(...serie.map(s => s.ppm)) <= p * 4) || 100;
 
