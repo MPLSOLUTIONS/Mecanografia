@@ -46,7 +46,7 @@ test('un error avanza, se puede borrar y sigue contando en la precisión', () =>
   assert.equal(e.malas.size, 0);
   for (const c of 'hola mundo') assert.ok(e.escribir(c, t += 1200));
   assert.ok(e.terminado);
-  assert.deepEqual(e.medir(t + 99999), { segundos: 12, ppm: 10, precision: 90 });
+  assert.deepEqual(e.medir(t + 99999), { segundos: 12, ppm: 10, precision: 90, completado: 100 });
 });
 
 test('las letras sin corregir no suman velocidad', () => {
@@ -79,6 +79,17 @@ test('superar un nivel abre el siguiente, y los avances se recuperan', () => {
   assert.equal(otra.historial.length, 2);
 });
 
+test('un nivel ya abierto sigue abierto aunque se agreguen niveles antes', () => {
+  const abre = (d, id) => Avances.abierto(d, NIVELES, NIVELES.findIndex(n => n.id === id));
+  const cargar = d => Avances.cargar(() => ({ getItem: () => JSON.stringify(d) }));
+  const viejo = cargar({ niveles: { numeros: { superado: true } } }); // guardado sin `abiertos`
+  assert.equal(abre(viejo, 'combinaciones'), true);
+  assert.equal(abre(viejo, 'teclado'), false);
+  assert.equal(abre(viejo, 'frases'), true);
+  const nuevo = cargar({ niveles: { numeros: { superado: true } }, abiertos: ['numeros'] });
+  assert.equal(abre(nuevo, 'frases'), false);
+});
+
 test('si el navegador no deja guardar, la app sigue', () => {
   const roto = () => { throw new Error('bloqueado'); };
   assert.deepEqual(Avances.cargar(roto), Avances.vacio());
@@ -93,16 +104,60 @@ test('cuenta los errores por letra, los suma y se pueden borrar sin perder nivel
   e.borrar(t += 100);
   for (const c of 'asa') e.escribir(c, t += 100); // corregir no quita el error
   const letras = e.porLetra();
-  assert.deepEqual(letras, { c: [1, 0], a: [2, 1], s: [1, 0] });
+  assert.deepEqual(letras, { c: [1, 0, 0, 0], a: [2, 1, 100, 1], s: [1, 0, 100, 1] });
 
   const d = Avances.vacio();
   d.teclado = 'espana';
   const r = { ppm: 20, precision: 75, segundos: 10 };
   Avances.registrar(d, NIVELES[0], r, true, 1, letras);
   Avances.registrar(d, NIVELES[0], r, true, 2, { a: [1, 1], s: [3, 3] });
-  assert.deepEqual(Avances.peores(d.letras), [['a', [3, 2]], ['s', [4, 3]]].reverse());
+  assert.deepEqual(Avances.peores(d.letras), [['s', [4, 3, 100, 1]], ['a', [3, 2, 100, 1]]]);
 
   Avances.borrarIndicadores(d);
   assert.deepEqual({ ...d, niveles: {} }, { ...Avances.vacio(), teclado: 'espana' });
   assert.equal(Avances.abierto(d, NIVELES, 1), true);
+});
+
+test('completado es la parte que queda bien escrita, y corregir la sube', () => {
+  const e = Motor.crear('hola');
+  e.escribir('h', 0);
+  e.escribir('x', 100);
+  assert.equal(e.medir(100).completado, 25);
+  e.borrar(200);
+  for (const c of 'ola') e.escribir(c, 300);
+  assert.equal(e.medir(300).completado, 100);
+  assert.equal(e.medir(300).precision, 75);
+});
+
+test('mide el tiempo por letra y por par, sin contar pausas, errores ni espacios', () => {
+  const e = Motor.crear('que sí');
+  let t = 0;
+  for (const [c, demora] of [['q', 0], ['u', 300], ['e', 9000], [' ', 200], ['x', 200], ['í', 400]]) e.escribir(c, t += demora);
+  assert.deepEqual(e.porPar(), { qu: [1, 0, 300, 1], ue: [1, 0, 0, 0], 'sí': [1, 0, 400, 1] });
+  assert.deepEqual(e.porLetra().s, [1, 1, 0, 0]);
+});
+
+test('guarda todo el historial y agrupa las letras por semana, de lunes a domingo', () => {
+  const d = Avances.vacio();
+  d.letras = { a: [5, 2] }; // formato anterior, sin tiempos
+  const r = { ppm: 20, precision: 90, completado: 100, segundos: 10 };
+  const dia = n => new Date(2026, 11, n, 12).getTime();
+  for (const n of [27, 28, 31]) Avances.registrar(d, NIVELES[0], r, true, dia(n), { a: [1, 0, 150, 1] }, { la: [1, 0, 150, 1] });
+  assert.deepEqual(d.semanas, {
+    '2026-12-21': { letras: { a: [1, 0, 150, 1] }, pares: { la: [1, 0, 150, 1] } },
+    '2026-12-28': { letras: { a: [2, 0, 300, 2] }, pares: { la: [2, 0, 300, 2] } }
+  });
+  assert.deepEqual(d.letras, { a: [8, 2, 450, 3] });
+  for (let i = 0; i < 600; i++) Avances.registrar(d, NIVELES[0], r, true, dia(31));
+  assert.equal(d.historial.length, 603);
+  assert.deepEqual(Avances.leerCopia(JSON.stringify(d)), d);
+});
+
+test('acepta copias del formato anterior y rechaza archivos que no son una copia', () => {
+  const { semanas, ...anterior } = Avances.vacio();
+  assert.deepEqual(Avances.leerCopia(JSON.stringify(anterior)), Avances.vacio());
+  const conNumeros = { historial: [], niveles: { numeros: { superado: true } } };
+  assert.deepEqual(Avances.leerCopia(JSON.stringify(conNumeros)).abiertos, ['frases']);
+  for (const malo of ['', 'hola', 'null', '[]', '{}', '{"historial":[{}]}', '{"historial":[],"letras":{"a":3}}', '{"historial":[],"semanas":{"x":{}}}'])
+    assert.equal(Avances.leerCopia(malo), null, malo);
 });

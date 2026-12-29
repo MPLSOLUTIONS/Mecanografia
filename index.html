@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Práctica de mecanografía</title>
-<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con quince niveles que se desbloquean al alcanzar una precisión y una velocidad. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado que señala la tecla y el dedo, con sonidos distintos para aciertos y errores. Guarda en el navegador el historial, las letras con más errores y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
+<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con diecisiete niveles que se desbloquean al alcanzar una precisión y una velocidad. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado que señala la tecla y el dedo, con sonidos distintos para aciertos y errores. Guarda en el navegador el historial, las letras con más errores y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap">
@@ -40,8 +40,9 @@
 
   <div class="cubierta">
     <p class="carrete"><b id="vivo-ppm">0</b><span title="palabras por minuto">ppm</span></p>
-    <p class="pista" id="pista"></p>
     <p class="carrete"><b id="vivo-precision">100 %</b><span>precisión</span></p>
+    <p class="carrete"><b id="vivo-completado">0 %</b><span title="parte del ejercicio escrita correctamente">completado</span></p>
+    <p class="pista" id="pista"></p>
   </div>
   <div class="teclado" id="teclado" aria-hidden="true"></div>
 </section>
@@ -64,13 +65,18 @@
     <p class="ayuda">Veces que fallaste cada letra, de las veces que apareció.</p>
     <ul id="errores-avances"></ul>
     <h3>Ejercicios recientes</h3>
-    <table><thead><tr><th>Fecha</th><th>Nivel</th><th>ppm</th><th>Precisión</th></tr></thead><tbody id="recientes"></tbody></table>
+    <table><thead><tr><th>Fecha</th><th>Nivel</th><th>ppm</th><th>Precisión</th><th>Completado</th></tr></thead><tbody id="recientes"></tbody></table>
     <button id="borrar">Borrar indicadores</button>
   </div>
+  <h3 id="copia">Copia de respaldo</h3>
+  <p class="ayuda">Descarga un archivo con todos tus avances para recuperarlos si cambias de navegador o de computador.</p>
+  <div class="botones"><button id="descargar">Descargar copia</button><button id="recuperar">Recuperar copia</button></div>
+  <input type="file" id="archivo" accept=".json" hidden>
+  <p id="aviso-copia" role="status"></p>
   <dialog id="confirmar" aria-labelledby="confirmar-titulo">
-    <h3 id="confirmar-titulo">¿Borrar los indicadores?</h3>
-    <p>Se borran los errores por letra, el historial, la mejor velocidad y el tiempo de práctica. Tus niveles superados se conservan. No se puede deshacer.</p>
-    <div class="botones"><button id="borrar-no">Cancelar</button><button id="borrar-si" class="principal">Borrar</button></div>
+    <h3 id="confirmar-titulo"></h3>
+    <p id="confirmar-texto"></p>
+    <div class="botones"><button id="confirmar-no">Cancelar</button><button id="confirmar-si" class="principal"></button></div>
   </dialog>
 </section>
 </main>

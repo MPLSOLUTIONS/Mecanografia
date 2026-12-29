@@ -9,14 +9,13 @@
   };
   const almacen = () => localStorage;
   const datos = Avances.cargar(almacen);
-  if (!Teclado.DISTRIBUCIONES[datos.teclado]) datos.teclado = 'latam';
   const entrada = $('entrada');
 
-  let nivel = Math.max(0, NIVELES.findIndex(n => n.id === datos.actual));
-  if (!Avances.abierto(datos, NIVELES, nivel)) nivel = 0;
-  let ej, letras = [], reloj, tildePulsada = false, mayusFijas = false, resultadoEn = 0;
+  let nivel, ej, letras = [], reloj, tildePulsada = false, mayusFijas = false, resultadoEn = 0;
 
   function guardar() {
+    // Lo ya abierto sigue abierto aunque después se agreguen niveles antes.
+    datos.abiertos = NIVELES.filter((n, i) => Avances.abierto(datos, NIVELES, i)).map(n => n.id);
     if (!Avances.guardar(almacen, datos))
       $('aviso-guardado').textContent = 'Este navegador no permite guardar datos: tus avances se perderán al cerrar la página.';
   }
@@ -93,6 +92,9 @@
     $('vivo-ppm').textContent = m.ppm;
     $('vivo-precision').textContent = m.precision + ' %';
     $('vivo-precision').className = color(m.precision);
+    $('vivo-completado').textContent = m.completado + ' %';
+    // Mientras se escribe solo indica el avance; el color llega al terminar.
+    $('vivo-completado').className = ej.terminado ? color(m.completado) : '';
   }
 
   function estado() {
@@ -171,15 +173,16 @@
     const antes = datos.niveles[n.id];
     const record = antes && r.ppm > antes.ppm;
     const errores = ej.porLetra();
-    Avances.registrar(datos, n, r, ok, Date.now(), errores);
+    Avances.registrar(datos, n, r, ok, Date.now(), errores, ej.porPar());
     guardar();
 
     const ultimo = nivel === NIVELES.length - 1;
     $('res-titulo').textContent = ok ? (ultimo ? '¡Completaste el último nivel!' : '¡Nivel superado!') : 'Todavía no, inténtalo otra vez';
     $('res-datos').replaceChildren(...[
-      ['Velocidad', r.ppm + ' ppm'], ['Precisión', r.precision + ' %'], ['Tiempo', duracion(r.segundos)]
+      ['Velocidad', r.ppm + ' ppm'], ['Precisión', r.precision + ' %'], ['Completado', r.completado + ' %'], ['Tiempo', duracion(r.segundos)]
     ].map(dato));
     $('res-datos').children[1].querySelector('dd').className = color(r.precision);
+    $('res-datos').children[2].querySelector('dd').className = color(r.completado);
     dibujarErrores('errores-sesion', errores);
     const falta = [r.precision < n.precision && `${n.precision} % de precisión`, r.ppm < n.ppm && `${n.ppm} ppm`].filter(Boolean);
     $('res-detalle').textContent = ok
@@ -244,7 +247,7 @@
 
   // ---------- Niveles ----------
   function dibujarNiveles() {
-    $('lista').replaceChildren(...NIVELES.map((n, i) => {
+    $('lista').replaceChildren(...NIVELES.flatMap((n, i) => {
       const abierto = Avances.abierto(datos, NIVELES, i);
       const mejor = datos.niveles[n.id];
       const b = crea('button');
@@ -259,7 +262,10 @@
       b.onclick = () => empezar(i, true);
       const li = crea('li');
       li.append(b);
-      return li;
+      if (!n.etapa) return li;
+      const etapa = crea('li', 'etapa');
+      etapa.append(crea('h3', '', n.etapa));
+      return [etapa, li];
     }));
   }
 
@@ -306,20 +312,55 @@
     ].map(dato));
     $('recientes').replaceChildren(...h.slice(-8).reverse().map(x => {
       const tr = crea('tr');
-      tr.append(...[fechaCorta(x.fecha), nombreNivel(x.nivel), x.ppm, x.precision + ' %'].map(v => crea('td', '', v)));
-      tr.lastChild.replaceChildren(crea('span', color(x.precision), x.precision + ' %'));
+      tr.append(...[fechaCorta(x.fecha), nombreNivel(x.nivel), x.ppm].map(v => crea('td', '', v)));
+      for (const p of [x.precision, x.completado]) {
+        const td = crea('td');
+        td.append(p === undefined ? '–' : crea('span', color(p), p + ' %'));
+        tr.append(td);
+      }
       return tr;
     }));
     dibujarGrafico();
   }
 
-  $('borrar').onclick = () => $('confirmar').showModal();
-  $('borrar-no').onclick = () => $('confirmar').close();
-  $('borrar-si').onclick = () => {
-    Avances.borrarIndicadores(datos);
-    guardar();
-    dibujarAvances();
-    $('confirmar').close();
+  function confirmar(titulo, texto, boton, accion) {
+    $('confirmar-titulo').textContent = titulo;
+    $('confirmar-texto').textContent = texto;
+    $('confirmar-si').textContent = boton;
+    $('confirmar-si').onclick = () => { $('confirmar').close(); accion(); };
+    $('confirmar').showModal();
+  }
+  $('confirmar-no').onclick = () => $('confirmar').close();
+  $('borrar').onclick = () => confirmar('¿Borrar los indicadores?',
+    'Se borran los errores por letra, el historial, la mejor velocidad y el tiempo de práctica. Tus niveles superados se conservan. No se puede deshacer; si quieres guardar la historia, descarga antes una copia.',
+    'Borrar', () => {
+      Avances.borrarIndicadores(datos);
+      guardar();
+      dibujarAvances();
+    });
+
+  // ---------- Copia de respaldo ----------
+  $('descargar').onclick = () => {
+    const a = crea('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(datos)], { type: 'application/json' }));
+    a.download = `mecanografia-${new Date().toLocaleDateString('sv')}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  $('recuperar').onclick = () => $('archivo').click();
+  $('archivo').onchange = async () => {
+    const texto = await $('archivo').files[0]?.text();
+    $('archivo').value = '';
+    if (texto === undefined) return;
+    const copia = Avances.leerCopia(texto);
+    $('aviso-copia').textContent = copia ? '' : 'Ese archivo no es una copia de tus avances. No se cambió nada.';
+    if (copia) confirmar('¿Recuperar esta copia?',
+      `La copia tiene ${copia.ejercicios} ejercicios y reemplaza todos tus avances actuales, que tienen ${datos.ejercicios}.`,
+      'Recuperar', () => {
+        Object.assign(datos, copia);
+        iniciar();
+        $('aviso-copia').textContent = 'Copia recuperada.';
+      });
   };
 
   function dibujarGrafico() {
@@ -357,14 +398,19 @@
 
   // ---------- Inicio ----------
   for (const [id, d] of Object.entries(Teclado.DISTRIBUCIONES)) $('distribucion').append(new Option(d.nombre, id));
-  $('distribucion').value = datos.teclado;
   $('distribucion').onchange = e => {
     datos.teclado = e.target.value;
     guardar();
     dibujarTeclado();
     marcarTecla();
   };
-  dibujarTeclado();
-  empezar(nivel, false);
-  dibujarAvances();
+  function iniciar() {
+    if (!Teclado.DISTRIBUCIONES[datos.teclado]) datos.teclado = 'latam';
+    $('distribucion').value = datos.teclado;
+    dibujarTeclado();
+    const i = Math.max(0, NIVELES.findIndex(n => n.id === datos.actual));
+    empezar(Avances.abierto(datos, NIVELES, i) ? i : 0, false);
+    dibujarAvances();
+  }
+  iniciar();
 }
