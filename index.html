@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Práctica de mecanografía</title>
+<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con quince niveles que se desbloquean al alcanzar una precisión y una velocidad. Se escribe el texto de una hoja sobre una máquina de escribir roja con un teclado que señala la tecla y el dedo. Guarda en el navegador el historial y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main>
+<section class="maquina" id="practica" aria-label="Práctica">
+  <header>
+    <h1>Práctica de mecanografía</h1>
+    <nav><a href="#niveles">Niveles</a><a href="#avances">Avances</a></nav>
+    <label for="distribucion">Teclado <select id="distribucion"></select></label>
+  </header>
+
+  <div class="hoja" id="hoja">
+    <div class="titulo"><h2 id="nivel-nombre"></h2><p id="nivel-meta"></p></div>
+    <div id="ejercicio">
+      <div class="texto" id="texto"></div>
+      <textarea id="entrada" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Escribe aquí el texto de la hoja"></textarea>
+      <p class="estado" id="estado"></p>
+    </div>
+    <div id="resultado" hidden>
+      <h3 id="res-titulo" tabindex="-1"></h3>
+      <dl id="res-datos"></dl>
+      <p id="res-detalle"></p>
+      <div class="botones"><button id="seguir" class="principal"></button><button id="repetir">Repetir</button></div>
+    </div>
+  </div>
+  <div class="rodillo" aria-hidden="true"></div>
+
+  <div class="cubierta">
+    <p class="carrete"><b id="vivo-ppm">0</b><span title="palabras por minuto">ppm</span></p>
+    <p class="pista" id="pista"></p>
+    <p class="carrete"><b id="vivo-precision">100 %</b><span>precisión</span></p>
+  </div>
+  <div class="teclado" id="teclado" aria-hidden="true"></div>
+</section>
+
+<section class="banda" id="niveles">
+  <div class="cabeza"><h2>Niveles</h2>
+    <p>Para abrir el siguiente, termina un ejercicio con la precisión y la velocidad que pide el nivel. La velocidad se mide en palabras por minuto (ppm), y una palabra equivale a cinco caracteres.</p>
+  </div>
+  <ol id="lista"></ol>
+</section>
+
+<section class="banda noche" id="avances">
+  <div class="cabeza"><h2>Avances</h2><p id="aviso-guardado">Se guardan en este navegador. Si borras sus datos de navegación, se pierden.</p></div>
+  <p class="nada" id="sin-datos">Termina tu primer ejercicio y aquí verás cómo sube tu velocidad.</p>
+  <div id="con-datos" hidden>
+    <dl class="cifras" id="cifras"></dl>
+    <h3>Velocidad en tus últimos ejercicios (ppm)</h3>
+    <div class="grafico"><svg id="grafico" role="img"></svg></div>
+    <h3>Ejercicios recientes</h3>
+    <table><thead><tr><th>Fecha</th><th>Nivel</th><th>ppm</th><th>Precisión</th></tr></thead><tbody id="recientes"></tbody></table>
+  </div>
+</section>
+</main>
+<script src="js/teclado.js"></script>
+<script src="js/niveles.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/avances.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

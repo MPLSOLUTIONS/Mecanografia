@@ -1,0 +1,328 @@
+{
+  const { NIVELES, generar } = Niveles;
+  const $ = id => document.getElementById(id);
+  const crea = (etiqueta, clase, texto) => {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  };
+  const almacen = () => localStorage;
+  const datos = Avances.cargar(almacen);
+  if (!Teclado.DISTRIBUCIONES[datos.teclado]) datos.teclado = 'latam';
+  const entrada = $('entrada');
+
+  let nivel = Math.max(0, NIVELES.findIndex(n => n.id === datos.actual));
+  if (!Avances.abierto(datos, NIVELES, nivel)) nivel = 0;
+  let ej, letras = [], reloj, tildePulsada = false, mayusFijas = false, resultadoEn = 0;
+
+  function guardar() {
+    if (!Avances.guardar(almacen, datos))
+      $('aviso-guardado').textContent = 'Este navegador no permite guardar datos: tus avances se perderán al cerrar la página.';
+  }
+
+  // ---------- Teclado ----------
+  function dibujarTeclado() {
+    const muda = (texto, u, id) => {
+      const t = crea('div', 'tecla muda', texto);
+      t.style.setProperty('--u', u);
+      if (id) t.dataset.id = id;
+      return t;
+    };
+    const filas = Teclado.DISTRIBUCIONES[datos.teclado].filas.map((teclas, f) => {
+      const fila = crea('div', 'fila');
+      const hechas = teclas.map(([normal, alta], k) => {
+        const letra = normal.toUpperCase() === alta;
+        const t = crea('div', 'tecla', letra ? alta : normal);
+        if (!letra) t.append(crea('small', '', alta));
+        if (normal === 'f' || normal === 'j') t.classList.add('guia');
+        t.dataset.id = f + '-' + k;
+        t.dataset.dedo = Teclado.DEDOS[f][k];
+        return t;
+      });
+      const [antes, despues] = [
+        [null, muda('Borrar', 2)],
+        [muda('Tab', 1.5), muda('Intro', 1.5)],
+        [muda('Bloq', 1.75), muda('', 1.25)],
+        [muda('Mayús', 1.6, 'mayus-izq'), muda('Mayús', 2.4, 'mayus-der')]
+      ][f];
+      fila.append(...[antes, ...hechas, despues].filter(Boolean));
+      return fila;
+    });
+    const ultima = crea('div', 'fila');
+    ultima.append(muda('', 4), muda('Espacio', 7, 'espacio'), muda('', 4));
+    $('teclado').replaceChildren(...filas, ultima);
+  }
+
+  function marcarTecla() {
+    for (const t of $('teclado').querySelectorAll('.toca,.dedo')) t.classList.remove('toca', 'dedo');
+    if (ej.terminado) { $('pista').textContent = ''; return; }
+    const c = ej.letras[ej.pos];
+    const pasos = Teclado.pulsaciones(datos.teclado, c);
+    const paso = pasos[tildePulsada && pasos.length > 1 ? 1 : 0];
+    if (!paso) { $('pista').textContent = ''; return; }
+    const enciende = id => $('teclado').querySelector(`[data-id="${id}"]`)?.classList.add('toca');
+    if (paso.dedo !== null)
+      for (const t of $('teclado').querySelectorAll(`[data-dedo="${paso.dedo}"]`)) t.classList.add('dedo');
+    enciende(paso.id);
+    if (paso.mayus) enciende(paso.dedo < 4 ? 'mayus-der' : 'mayus-izq');
+
+    let texto;
+    if (paso.dedo === null) texto = 'Espacio, con cualquiera de los pulgares';
+    else {
+      const visible = paso.etiqueta.toUpperCase();
+      texto = (paso.mayus ? 'Mayús + ' : '') + `${visible}, con el ${Teclado.NOMBRES_DEDOS[paso.dedo]}`;
+      if (pasos.length > 1) texto = tildePulsada ? 'Ahora ' + texto : `Para «${c}», primero ` + texto;
+    }
+    $('pista').textContent = mayusFijas ? 'Bloq Mayús está activado. Desactívalo para seguir.' : texto;
+  }
+
+  // ---------- Ejercicio ----------
+  function pintar(i) {
+    const e = letras[i];
+    if (!e) return;
+    const clases = [i < ej.pos ? 'bien' : i === ej.pos ? 'ahora' : ''];
+    if (ej.conError.has(i)) clases.push('falla');
+    e.className = clases.join(' ').trim();
+  }
+
+  function medidores() {
+    const m = ej.medir(performance.now());
+    $('vivo-ppm').textContent = m.ppm;
+    $('vivo-precision').textContent = m.precision + ' %';
+  }
+
+  function estado() {
+    $('estado').textContent = document.activeElement === entrada
+      ? (ej.empezado ? 'Pulsa Esc para empezar de nuevo.' : 'Escribe para empezar. Si te equivocas, pulsa la tecla correcta y sigue.')
+      : 'Haz clic en la hoja para escribir.';
+  }
+
+  function empezar(i, enfocar) {
+    nivel = i;
+    datos.actual = NIVELES[i].id;
+    guardar();
+    clearInterval(reloj);
+    ej = Motor.crear(generar(i));
+    tildePulsada = false;
+    vaciarEntrada();
+    const n = NIVELES[i];
+    $('nivel-nombre').textContent = `Nivel ${i + 1}: ${n.nombre}`;
+    $('nivel-meta').textContent = `Meta: ${n.precision} % de precisión y ${n.ppm} ppm`;
+
+    // Cada palabra va en un bloque para que no se corte al final de la línea.
+    letras = [];
+    const trozos = [];
+    let palabra = crea('span', 'palabra');
+    for (const c of ej.letras) {
+      const e = crea('i', '', c);
+      letras.push(e);
+      if (c === ' ') { trozos.push(palabra, e); palabra = crea('span', 'palabra'); } else palabra.append(e);
+    }
+    $('texto').replaceChildren(...trozos, palabra);
+    $('ejercicio').hidden = false;
+    $('resultado').hidden = true;
+    pintar(0);
+    medidores();
+    marcarTecla();
+    dibujarNiveles();
+    if (enfocar) {
+      entrada.focus({ preventScroll: true });
+      $('practica').scrollIntoView({ block: 'start' });
+    }
+    estado();
+  }
+
+  function recibir(c) {
+    if (ej.terminado) return;
+    if (c === '\n') return;
+    const primera = !ej.empezado;
+    const i = ej.pos;
+    ej.escribir(c, performance.now());
+    tildePulsada = false;
+    if (primera) { reloj = setInterval(medidores, 500); estado(); }
+    pintar(i);
+    pintar(ej.pos);
+    medidores();
+    marcarTecla();
+    if (ej.terminado) terminar();
+  }
+
+  function terminar() {
+    clearInterval(reloj);
+    const n = NIVELES[nivel];
+    const r = ej.medir(performance.now());
+    const ok = Motor.supera(n, r);
+    const antes = datos.niveles[n.id];
+    const record = antes && r.ppm > antes.ppm;
+    Avances.registrar(datos, n, r, ok, Date.now());
+    guardar();
+
+    const ultimo = nivel === NIVELES.length - 1;
+    $('res-titulo').textContent = ok ? (ultimo ? '¡Completaste el último nivel!' : '¡Nivel superado!') : 'Todavía no, inténtalo otra vez';
+    $('res-datos').replaceChildren(...[
+      ['Velocidad', r.ppm + ' ppm'], ['Precisión', r.precision + ' %'], ['Tiempo', duracion(r.segundos)]
+    ].map(dato));
+    const falta = [r.precision < n.precision && `${n.precision} % de precisión`, r.ppm < n.ppm && `${n.ppm} ppm`].filter(Boolean);
+    $('res-detalle').textContent = ok
+      ? (record ? 'Es tu mejor velocidad en este nivel.' : '')
+      : `Para pasar te falta llegar a ${falta.join(' y a ')}.`;
+    const siguiente = !ultimo && Avances.abierto(datos, NIVELES, nivel + 1);
+    $('seguir').hidden = !siguiente;
+    $('seguir').textContent = siguiente ? `Ir al nivel ${nivel + 2}` : '';
+    $('repetir').classList.toggle('principal', !siguiente);
+    $('ejercicio').hidden = true;
+    $('resultado').hidden = false;
+    // El foco va al título: así una tecla de más no pulsa un botón. Intro continúa.
+    resultadoEn = performance.now();
+    $('res-titulo').focus({ preventScroll: true });
+    $('pista').textContent = ok && siguiente ? 'Pulsa Intro para seguir' : 'Pulsa Intro para repetir';
+    dibujarNiveles();
+    dibujarAvances();
+  }
+
+  // ---------- Entrada de texto ----------
+  // Las tildes llegan de forma distinta según el sistema: en algunos como composición
+  // («´» y luego «á»), en otros ya compuestas. `leido` evita contar dos veces lo compuesto.
+  let leido = '';
+  function vaciarEntrada() { entrada.value = ''; leido = ''; }
+  function leer(final) {
+    const v = entrada.value.normalize('NFC');
+    const nuevo = v.startsWith(leido) ? v.slice(leido.length) : '';
+    if (!final && /[´`¨^~]$/.test(v)) return; // tilde a la espera de su letra
+    leido = v;
+    if (final) vaciarEntrada();
+    for (const c of nuevo) recibir(c);
+  }
+  entrada.addEventListener('input', e => leer(!e.isComposing));
+  entrada.addEventListener('compositionend', () => leer(true));
+  entrada.addEventListener('paste', e => e.preventDefault());
+  entrada.addEventListener('drop', e => e.preventDefault());
+  entrada.addEventListener('focus', estado);
+  entrada.addEventListener('blur', estado);
+  entrada.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); empezar(nivel, true); return; }
+    if (e.repeat && e.key.length === 1) { e.preventDefault(); return; }
+    if (e.key === 'Dead') { tildePulsada = true; marcarTecla(); }
+  });
+  document.addEventListener('keydown', e => {
+    const fijas = !!e.getModifierState?.('CapsLock');
+    if (fijas !== mayusFijas && !ej.terminado) { mayusFijas = fijas; marcarTecla(); }
+    if (ej.terminado) {
+      if (e.key === 'Enter' && !e.repeat && document.activeElement === $('res-titulo') && performance.now() - resultadoEn > 400) {
+        e.preventDefault();
+        ($('seguir').hidden ? $('repetir') : $('seguir')).click();
+      }
+      return;
+    }
+    if (document.activeElement === document.body && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key.length === 1 || e.key === 'Dead') && scrollY < 200)
+      entrada.focus({ preventScroll: true });
+  });
+  $('seguir').onclick = () => empezar(nivel + 1, true);
+  $('repetir').onclick = () => empezar(nivel, true);
+
+  // ---------- Niveles ----------
+  function dibujarNiveles() {
+    $('lista').replaceChildren(...NIVELES.map((n, i) => {
+      const abierto = Avances.abierto(datos, NIVELES, i);
+      const mejor = datos.niveles[n.id];
+      const b = crea('button');
+      b.disabled = !abierto;
+      if (i === nivel) b.setAttribute('aria-current', 'true');
+      const medio = crea('span');
+      medio.append(crea('b', '', n.nombre), crea('small', '', `${n.muestra || [...n.nuevas].join(' ')} · ${n.precision} % y ${n.ppm} ppm`));
+      const marca = crea('span', 'marca');
+      marca.append(crea('strong', '', mejor?.superado ? 'Superado' : i === nivel ? 'En práctica' : abierto ? 'Disponible' : 'Bloqueado'));
+      if (mejor) marca.append(`Mejor: ${mejor.ppm} ppm`);
+      b.append(crea('span', 'num', i + 1), medio, marca);
+      b.onclick = () => empezar(i, true);
+      const li = crea('li');
+      li.append(b);
+      return li;
+    }));
+  }
+
+  // ---------- Avances ----------
+  function duracion(s) {
+    s = Math.round(s);
+    if (s < 60) return s + ' s';
+    if (s < 3600) return `${Math.floor(s / 60)} min ${s % 60} s`;
+    return `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`;
+  }
+  function dato([nombre, valor]) {
+    const d = crea('div');
+    d.append(crea('dt', '', nombre), crea('dd', '', valor));
+    return d;
+  }
+  const nombreNivel = id => {
+    const i = NIVELES.findIndex(n => n.id === id);
+    return i < 0 ? 'Nivel anterior' : `${i + 1}. ${NIVELES[i].nombre}`;
+  };
+  const fechaCorta = f => new Date(f).toLocaleDateString('es', { day: 'numeric', month: 'short' });
+
+  function dibujarAvances() {
+    const h = datos.historial;
+    $('sin-datos').hidden = h.length > 0;
+    $('con-datos').hidden = !h.length;
+    if (!h.length) return;
+    const ultimos = h.slice(-10);
+    $('cifras').replaceChildren(...[
+      ['Mejor velocidad', datos.mejor + ' ppm'],
+      ['Precisión media', Math.round(ultimos.reduce((s, x) => s + x.precision, 0) / ultimos.length) + ' %'],
+      ['Tiempo de práctica', duracion(datos.segundos)],
+      ['Ejercicios', datos.ejercicios]
+    ].map(dato));
+    $('recientes').replaceChildren(...h.slice(-8).reverse().map(x => {
+      const tr = crea('tr');
+      tr.append(...[fechaCorta(x.fecha), nombreNivel(x.nivel), x.ppm, x.precision + ' %'].map(v => crea('td', '', v)));
+      return tr;
+    }));
+    dibujarGrafico();
+  }
+
+  function dibujarGrafico() {
+    const svg = $('grafico'), ancho = svg.clientWidth, alto = 240;
+    if (!ancho) return;
+    const serie = datos.historial.slice(-50);
+    const izq = 34, der = 14, arriba = 12, abajo = 26;
+    const paso = [5, 10, 20, 50].find(p => Math.max(...serie.map(s => s.ppm)) <= p * 4) || 100;
+    const max = paso * 4;
+    const x = i => serie.length === 1 ? (izq + ancho - der) / 2 : izq + i * (ancho - izq - der) / (serie.length - 1);
+    const y = v => arriba + (1 - Math.min(v, max) / max) * (alto - arriba - abajo);
+    const ns = (n, a, t) => {
+      const e = document.createElementNS('http://www.w3.org/2000/svg', n);
+      for (const k in a) e.setAttribute(k, a[k]);
+      if (t !== undefined) e.textContent = t;
+      return e;
+    };
+    const puntos = serie.map((s, i) => ({ x: x(i), y: y(s.ppm), s }));
+    const partes = [];
+    for (let v = 0; v <= max; v += paso)
+      partes.push(ns('line', { x1: izq, x2: ancho - der, y1: y(v), y2: y(v), stroke: 'var(--linea)' }),
+        ns('text', { x: izq - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
+    partes.push(ns('polyline', { points: puntos.map(p => p.x + ',' + p.y).join(' '), fill: 'none', stroke: 'var(--acento)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    const fin = puntos.at(-1);
+    partes.push(ns('circle', { cx: fin.x, cy: fin.y, r: 5, fill: 'var(--acento)' }));
+    if (serie.length > 1) partes.push(
+      ns('text', { x: izq, y: alto - 6 }, fechaCorta(serie[0].fecha)),
+      ns('text', { x: ancho - der, y: alto - 6, 'text-anchor': 'end' }, fechaCorta(fin.s.fecha)));
+    svg.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
+    svg.setAttribute('aria-label', `Velocidad de los últimos ${serie.length} ejercicios. El más reciente: ${fin.s.ppm} ppm.`);
+    svg.replaceChildren(...partes);
+  }
+  const vigia = new ResizeObserver(() => { if (datos.historial.length) dibujarGrafico(); });
+  vigia.observe($('grafico'));
+
+  // ---------- Inicio ----------
+  for (const [id, d] of Object.entries(Teclado.DISTRIBUCIONES)) $('distribucion').append(new Option(d.nombre, id));
+  $('distribucion').value = datos.teclado;
+  $('distribucion').onchange = e => {
+    datos.teclado = e.target.value;
+    guardar();
+    dibujarTeclado();
+    marcarTecla();
+  };
+  dibujarTeclado();
+  empezar(nivel, false);
+  dibujarAvances();
+}
