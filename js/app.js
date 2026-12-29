@@ -447,6 +447,13 @@
 
   // ---------- Páginas ----------
   // La dirección (#niveles, #avances...) dice qué página se ve; así funcionan los botones Atrás y Adelante.
+  function dibujarInicio() {
+    const superados = NIVELES.filter(n => datos.niveles[n.id]?.superado).length;
+    $('ini-practicar').textContent = `Nivel ${nivel + 1}: ${NIVELES[nivel].nombre}`;
+    $('ini-niveles').textContent = `${superados} de ${NIVELES.length} superados`;
+    $('ini-avances').textContent = datos.historial.length ? `Mejor velocidad: ${datos.mejor} ppm` : 'Todavía sin ejercicios';
+    $('ini-ajustes').textContent = `${Teclado.EQUIPOS[datos.equipo].nombre}, ${Teclado.DISTRIBUCIONES[datos.teclado].nombre}`;
+  }
   function mostrar(enfocar) {
     const paginas = [...document.querySelectorAll('[data-pagina]')];
     const actual = paginas.find(p => '#' + p.dataset.pagina === location.hash) || paginas[0];
@@ -455,8 +462,9 @@
       if (a.hash === '#' + actual.dataset.pagina) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
+    dibujarInicio();
     scrollTo(0, 0);
-    if (enfocar && actual === paginas[0]) (ej.terminado ? $('res-titulo') : entrada).focus({ preventScroll: true });
+    if (enfocar && actual === $('practica')) (ej.terminado ? $('res-titulo') : entrada).focus({ preventScroll: true });
   }
   addEventListener('hashchange', () => mostrar(true));
 
