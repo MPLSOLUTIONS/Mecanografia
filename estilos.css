@@ -122,7 +122,8 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:20px;font-weight:700;paddi
 .grafico{position:relative;margin-bottom:36px}
 #grafico{display:block;width:100%;height:240px}
 .lila svg text{fill:var(--gris);font-size:13px}
-.punto circle{opacity:0}.punto:hover circle{opacity:1}
+.aviso{opacity:0;pointer-events:none}.punto:hover .aviso{opacity:1}
+.aviso rect{fill:var(--papel);stroke:var(--linea)}.lila .aviso text{fill:var(--tinta)}.lila .aviso .valor{font-size:16px;font-weight:700}
 #tendencias{margin-bottom:36px}
 .tendencia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px 48px;margin-bottom:24px;border-top:1px solid var(--linea);padding-top:14px}
 .tendencia h4{grid-column:1/-1;font-size:17px}
