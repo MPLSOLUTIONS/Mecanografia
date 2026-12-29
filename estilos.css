@@ -115,7 +115,13 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:20px;font-weight:700;paddi
 .lila h3{font-size:18px;margin-bottom:10px}
 .grafico{position:relative;margin-bottom:36px}
 #grafico{display:block;width:100%;height:240px}
-#grafico text{fill:var(--gris);font-size:13px}
+.lila svg text{fill:var(--gris);font-size:13px}
+.punto circle{opacity:0}.punto:hover circle{opacity:1}
+#tendencias{margin-bottom:36px}
+.tendencia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px 48px;margin-bottom:24px;border-top:1px solid var(--linea);padding-top:14px}
+.tendencia h4{grid-column:1/-1;font-size:17px}
+figure{margin:0}figcaption{color:var(--gris);font-size:15px}figcaption b{color:var(--tinta)}
+.tendencia svg{display:block;width:100%;height:150px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
 th{font-weight:500;color:var(--gris)}th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--linea)}
 th:nth-child(n+3),td:nth-child(n+3){text-align:right}

@@ -331,7 +331,7 @@
       }
       return tr;
     }));
-    dibujarGrafico();
+    dibujarGraficos();
   }
 
   function confirmar(titulo, texto, boton, accion) {
@@ -374,37 +374,75 @@
       });
   };
 
-  function dibujarGrafico() {
-    const svg = $('grafico'), ancho = svg.clientWidth, alto = 240;
+  // Una línea por ejercicio en cuatro tramos de `paso` desde `piso`. Al pasar el puntero, cada punto dice su fecha y su valor.
+  function linea(svg, serie, campo, unidad, piso, paso) {
+    const ancho = svg.clientWidth, alto = svg.clientHeight;
     if (!ancho) return;
-    const serie = datos.historial.slice(-50);
     const izq = 34, der = 14, arriba = 12, abajo = 26;
-    const paso = [5, 10, 20, 50].find(p => Math.max(...serie.map(s => s.ppm)) <= p * 4) || 100;
-    const max = paso * 4;
-    const x = i => serie.length === 1 ? (izq + ancho - der) / 2 : izq + i * (ancho - izq - der) / (serie.length - 1);
-    const y = v => arriba + (1 - Math.min(v, max) / max) * (alto - arriba - abajo);
+    const tope = piso + paso * 4;
+    const tramo = (ancho - izq - der) / Math.max(1, serie.length - 1);
+    const x = i => serie.length === 1 ? (izq + ancho - der) / 2 : izq + i * tramo;
+    const y = v => arriba + (1 - (Math.min(v, tope) - piso) / (tope - piso)) * (alto - arriba - abajo);
     const ns = (n, a, t) => {
       const e = document.createElementNS('http://www.w3.org/2000/svg', n);
       for (const k in a) e.setAttribute(k, a[k]);
       if (t !== undefined) e.textContent = t;
       return e;
     };
-    const puntos = serie.map((s, i) => ({ x: x(i), y: y(s.ppm), s }));
     const partes = [];
-    for (let v = 0; v <= max; v += paso)
+    for (let v = piso; v <= tope; v += paso)
       partes.push(ns('line', { x1: izq, x2: ancho - der, y1: y(v), y2: y(v), stroke: 'var(--linea)' }),
         ns('text', { x: izq - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
-    partes.push(ns('polyline', { points: puntos.map(p => p.x + ',' + p.y).join(' '), fill: 'none', stroke: 'var(--acento)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
-    const fin = puntos.at(-1);
-    partes.push(ns('circle', { cx: fin.x, cy: fin.y, r: 5, fill: 'var(--acento)' }));
+    partes.push(ns('polyline', { points: serie.map((s, i) => x(i) + ',' + y(s[campo])).join(' '), fill: 'none', stroke: 'var(--acento)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    const fin = serie.at(-1);
+    partes.push(ns('circle', { cx: x(serie.length - 1), cy: y(fin[campo]), r: 5, fill: 'var(--acento)' }));
     if (serie.length > 1) partes.push(
       ns('text', { x: izq, y: alto - 6 }, fechaCorta(serie[0].fecha)),
-      ns('text', { x: ancho - der, y: alto - 6, 'text-anchor': 'end' }, fechaCorta(fin.s.fecha)));
+      ns('text', { x: ancho - der, y: alto - 6, 'text-anchor': 'end' }, fechaCorta(fin.fecha)));
+    partes.push(...serie.map((s, i) => {
+      const g = ns('g', { class: 'punto' });
+      g.append(ns('title', {}, `${fechaCorta(s.fecha)}, ${nombreNivel(s.nivel)}: ${s[campo]} ${unidad}`),
+        ns('rect', { x: x(i) - tramo / 2, y: 0, width: tramo, height: alto, fill: 'transparent' }),
+        ns('circle', { cx: x(i), cy: y(s[campo]), r: 5, fill: 'var(--acento)' }));
+      return g;
+    }));
     svg.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
-    svg.setAttribute('aria-label', `Velocidad de los últimos ${serie.length} ejercicios. El más reciente: ${fin.s.ppm} ppm.`);
+    svg.setAttribute('aria-label', `Últimos ${serie.length} ejercicios. El primero: ${serie[0][campo]} ${unidad}. El más reciente: ${fin[campo]} ${unidad}.`);
     svg.replaceChildren(...partes);
   }
-  const vigia = new ResizeObserver(() => { if (datos.historial.length) dibujarGrafico(); });
+  const pasoPpm = serie => [5, 10, 20, 50].find(p => Math.max(...serie.map(s => s.ppm)) <= p * 4) || 100;
+
+  function dibujarGraficos() {
+    const general = datos.historial.slice(-50);
+    linea($('grafico'), general, 'ppm', 'ppm', 0, pasoPpm(general));
+    // Todas las secciones usan la misma escala para poder compararlas.
+    const etapas = Avances.porEtapa(datos.historial, NIVELES).map(e => ({ ...e, serie: e.serie.slice(-50) }));
+    const con = etapas.filter(e => e.serie.length), sin = etapas.filter(e => !e.serie.length);
+    const todos = con.flatMap(e => e.serie);
+    const pasoPrecision = [5, 10].find(p => todos.every(s => s.precision >= 100 - p * 4)) || 25;
+    const paso = pasoPpm(todos);
+    const lineas = [];
+    $('tendencias').replaceChildren(...con.map(({ etapa, serie }) => {
+      const seccion = crea('section', 'tendencia');
+      seccion.append(crea('h4', '', etapa));
+      for (const [campo, nombre, unidad, ...escala] of [
+        ['precision', 'Precisión', '%', 100 - pasoPrecision * 4, pasoPrecision],
+        ['ppm', 'Velocidad', 'ppm', 0, paso]
+      ]) {
+        const figura = crea('figure'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('role', 'img');
+        const pie = crea('figcaption', '', nombre + ', último: ');
+        pie.append(crea('b', '', `${serie.at(-1)[campo]} ${unidad}`));
+        figura.append(pie, svg);
+        seccion.append(figura);
+        lineas.push([svg, serie, campo, unidad, ...escala]);
+      }
+      return seccion;
+    }));
+    if (sin.length) $('tendencias').append(crea('p', 'ayuda', 'Todavía sin ejercicios: ' + sin.map(e => e.etapa).join(', ') + '.'));
+    for (const l of lineas) linea(...l);
+  }
+  const vigia = new ResizeObserver(() => { if (datos.historial.length) dibujarGraficos(); });
   vigia.observe($('grafico'));
 
   // ---------- Páginas ----------
