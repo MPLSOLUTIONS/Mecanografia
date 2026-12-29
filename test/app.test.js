@@ -103,14 +103,14 @@ test('cuenta los errores por letra, los suma y se pueden borrar sin perder nivel
   assert.deepEqual(letras, { c: [1, 0, 0, 0], a: [2, 1, 100, 1], s: [1, 0, 100, 1] });
 
   const d = Avances.vacio();
-  d.teclado = 'espana';
+  Object.assign(d, { teclado: 'espana', sonido: 0, letra: 1.3 });
   const r = { ppm: 20, precision: 75, segundos: 10 };
   Avances.registrar(d, NIVELES[0], r, true, 1, letras);
   Avances.registrar(d, NIVELES[0], r, true, 2, { a: [1, 1], s: [3, 3] });
   assert.deepEqual(Avances.peores(d.letras), [['s', [4, 3, 100, 1]], ['a', [3, 2, 100, 1]]]);
 
   Avances.borrarIndicadores(d);
-  assert.deepEqual({ ...d, niveles: {} }, { ...Avances.vacio(), teclado: 'espana' });
+  assert.deepEqual({ ...d, niveles: {} }, { ...Avances.vacio(), teclado: 'espana', sonido: 0, letra: 1.3 });
 });
 
 test('completado es la parte que queda bien escrita, y corregir la sube', () => {
