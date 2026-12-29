@@ -1,8 +1,9 @@
 // Niveles y generación de los ejercicios.
 (function (g) {
   // Los id se guardan con los avances: no cambiarlos aunque se reordenen los niveles.
+  // `etapa` va en el nivel que la empieza.
   const NIVELES = [
-    { id: 'inicio', nombre: 'Primeras teclas', nuevas: 'fjdk', tipo: 'patrones', precision: 85, ppm: 6 },
+    { id: 'inicio', etapa: 'Movilidad de dedos', nombre: 'Primeras teclas', nuevas: 'fjdk', tipo: 'patrones', precision: 85, ppm: 6 },
     { id: 'base', nombre: 'Fila guía completa', nuevas: 'aslñ', tipo: 'mixto', precision: 88, ppm: 8 },
     { id: 'gh', nombre: 'Al centro', nuevas: 'gh', tipo: 'mixto', precision: 88, ppm: 9 },
     { id: 'ei', nombre: 'Subir con los medios', nuevas: 'ei', tipo: 'mixto', precision: 90, ppm: 10 },
@@ -11,12 +12,14 @@
     { id: 'wqop', nombre: 'Fila superior completa', nuevas: 'opqw', tipo: 'palabras', precision: 90, ppm: 13 },
     { id: 'vbnm', nombre: 'Bajar con los índices', nuevas: 'nmvb', tipo: 'palabras', precision: 91, ppm: 14 },
     { id: 'cxz', nombre: 'Fila inferior completa', nuevas: 'cxz,.', tipo: 'palabras', precision: 91, ppm: 15 },
-    { id: 'tildes', nombre: 'Tildes', nuevas: 'áéíóúü', tipo: 'palabras', precision: 92, ppm: 16 },
+    { id: 'tildes', etapa: 'Todo el teclado', nombre: 'Tildes', nuevas: 'áéíóúü', tipo: 'palabras', precision: 92, ppm: 16 },
     { id: 'mayusculas', nombre: 'Mayúsculas', nuevas: 'ABC', muestra: 'Mayúsculas', tipo: 'nombres', precision: 92, ppm: 18 },
     { id: 'signos', nombre: 'Signos', nuevas: '¿?¡!:;', tipo: 'signos', precision: 93, ppm: 20 },
     { id: 'numeros', nombre: 'Números', nuevas: '0123456789', tipo: 'numeros', precision: 93, ppm: 20 },
-    { id: 'frases', nombre: 'Frases', nuevas: '', muestra: 'Todo el teclado', tipo: 'frases', precision: 94, ppm: 28 },
-    { id: 'textos', nombre: 'Textos largos', nuevas: '', muestra: 'Todo el teclado', tipo: 'textos', precision: 95, ppm: 35 }
+    { id: 'combinaciones', nombre: 'Combinaciones frecuentes', nuevas: '', muestra: 'que ción str rr ll', tipo: 'combinaciones', precision: 93, ppm: 21 },
+    { id: 'teclado', nombre: 'Todo el teclado', nuevas: '', muestra: 'Letras, números y signos juntos', tipo: 'mezcla', precision: 93, ppm: 22 },
+    { id: 'frases', etapa: 'Frases típicas', nombre: 'Frases', nuevas: '', muestra: 'Todo el teclado', tipo: 'frases', precision: 94, ppm: 28 },
+    { id: 'textos', etapa: 'Frases más largas', nombre: 'Textos largos', nuevas: '', muestra: 'Todo el teclado', tipo: 'textos', precision: 95, ppm: 35 }
   ];
 
   const PALABRAS = `
@@ -58,6 +61,23 @@ Bolivia Argentina Atacama Patagonia Europa África Asia Kenia Zaragoza Yucatán 
     'En 1969 el ser humano pisó la Luna.', 'Mi vuelo es el 508, puerta 31.', 'Quedan 90 minutos de partido.',
     'Suma 18 y 27: el resultado es 45.', 'Un año tiene 365 días y 12 meses.', 'La receta lleva 250 gramos de harina.',
     'Vivimos en el piso 14, oficina 1406.', 'El récord anterior era de 87 puntos.', 'Hay 60 segundos en 1 minuto.'
+  ];
+  const COMBINACIONES = {
+    que: 'queso quedar parque bosque porque ataque', ción: 'canción estación atención opción lección emoción',
+    str: 'estrella nuestro registro maestro mostrar astro', rr: 'perro guerra tierra correo arriba barrio',
+    ll: 'calle lluvia silla llegar pollo llave', nt: 'antes gente cuento puente viento tanto',
+    mbr: 'hombre nombre hambre sombra cumbre miembro', gu: 'guitarra seguir juguete alguien hoguera guiso',
+    bl: 'hablar pueblo blanco tabla doble amable', pr: 'siempre primero aprender precio pronto compra'
+  };
+  const MEZCLA = [
+    'Tomás pagó $4.500; ¿y Zoe?', '¡Quedan 3 kiwis y 12 higos!', 'Ximena vive en el piso 7 (puerta B).',
+    'El 60 % votó que sí; el 40 %, que no.', '¿Viajas a Quito el 15/08?', 'Ñuble: 18 grados y viento sur.',
+    'Hugo gritó: "¡Gol!" a los 89 minutos.', 'Walter corrió 10 km en 52 minutos.', '¿Cuánto es 36 + 47? Son 83.',
+    'La reunión es a las 9:30, ¡no faltes!', 'Compré jamón, queso y 6 huevos.', 'El pingüino pesa 23 kilos; ¡qué fuerte!',
+    'Página 148: "El último viaje".', 'Víctor nació en Perú el 27/11/1990.', '¿Llegó el vuelo 504 de Bogotá?',
+    'Hay un 25 % de descuento hasta el jueves.', 'Yolanda ahorró $90.000 en 6 meses.', 'Kenia ganó 2 a 1; ¡increíble!',
+    'Mezcla 200 g de azúcar y 3 yemas.', 'El examen (de 45 minutos) empieza ya.', '¿Quién dejó 8 cajas en el jardín?',
+    'Sofía leyó 5 libros; Bruno, ninguno.', 'Taxi 731: espera en la calle Oxígeno 26.', 'Año nuevo: ¡faltan 10, 9, 8, 7...!'
   ];
   const FRASES = [
     'La práctica diaria vale más que una tarde entera de esfuerzo.', 'Mantén las muñecas rectas y los hombros relajados.',
@@ -120,6 +140,10 @@ Bolivia Argentina Atacama Patagonia Europa África Asia Kenia Zaragoza Yucatán 
         `${p} ${elegir(CONECTORES, azar)} ${elegir(LUGARES, azar)}` + (k % 2 ? '.' : ',')).join(' ').replace(/,$/, '.');
     if (nivel.tipo === 'signos') return sinRepetir(SIGNOS, 6, azar).join(' ');
     if (nivel.tipo === 'numeros') return sinRepetir(NUMEROS, 4, azar).join(' ');
+    if (nivel.tipo === 'combinaciones')
+      return sinRepetir(Object.entries(COMBINACIONES), 4, azar)
+        .map(([c, palabras]) => [c, c, ...sinRepetir(palabras.split(' '), 4, azar)].join(' ')).join(' ');
+    if (nivel.tipo === 'mezcla') return sinRepetir(MEZCLA, 4, azar).join(' ');
     if (nivel.tipo === 'frases') return sinRepetir(FRASES, 3, azar).join(' ');
     if (nivel.tipo === 'textos') return elegir(TEXTOS, azar);
 

@@ -79,6 +79,17 @@ test('superar un nivel abre el siguiente, y los avances se recuperan', () => {
   assert.equal(otra.historial.length, 2);
 });
 
+test('un nivel ya abierto sigue abierto aunque se agreguen niveles antes', () => {
+  const abre = (d, id) => Avances.abierto(d, NIVELES, NIVELES.findIndex(n => n.id === id));
+  const cargar = d => Avances.cargar(() => ({ getItem: () => JSON.stringify(d) }));
+  const viejo = cargar({ niveles: { numeros: { superado: true } } }); // guardado sin `abiertos`
+  assert.equal(abre(viejo, 'combinaciones'), true);
+  assert.equal(abre(viejo, 'teclado'), false);
+  assert.equal(abre(viejo, 'frases'), true);
+  const nuevo = cargar({ niveles: { numeros: { superado: true } }, abiertos: ['numeros'] });
+  assert.equal(abre(nuevo, 'frases'), false);
+});
+
 test('si el navegador no deja guardar, la app sigue', () => {
   const roto = () => { throw new Error('bloqueado'); };
   assert.deepEqual(Avances.cargar(roto), Avances.vacio());
@@ -145,6 +156,8 @@ test('guarda todo el historial y agrupa las letras por semana, de lunes a doming
 test('acepta copias del formato anterior y rechaza archivos que no son una copia', () => {
   const { semanas, ...anterior } = Avances.vacio();
   assert.deepEqual(Avances.leerCopia(JSON.stringify(anterior)), Avances.vacio());
+  const conNumeros = { historial: [], niveles: { numeros: { superado: true } } };
+  assert.deepEqual(Avances.leerCopia(JSON.stringify(conNumeros)).abiertos, ['frases']);
   for (const malo of ['', 'hola', 'null', '[]', '{}', '{"historial":[{}]}', '{"historial":[],"letras":{"a":3}}', '{"historial":[],"semanas":{"x":{}}}'])
     assert.equal(Avances.leerCopia(malo), null, malo);
 });

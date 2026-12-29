@@ -65,6 +65,8 @@ dl div{display:flex;flex-direction:column-reverse}
 .cabeza{margin-bottom:24px}.cabeza h2{font-size:clamp(32px,4.4vw,44px);line-height:1.05;margin-bottom:10px}
 .cabeza p{max-width:66ch;color:var(--gris)}
 ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
+#lista .etapa{grid-column:1/-1;margin-top:28px}#lista .etapa:first-child{margin-top:0}
+#lista h3{font-size:22px;color:var(--acento);margin-bottom:8px}
 #lista button{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;align-items:center;text-align:left;border:0;border-top:1px solid var(--linea);border-radius:0;padding:12px 0}
 #lista button:hover:not(:disabled){text-decoration:none;background:#eef5ef}
 #lista .num{font-size:36px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}

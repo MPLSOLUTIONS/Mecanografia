@@ -1,12 +1,15 @@
 // Avances guardados en este navegador.
 (function (g) {
   const CLAVE = 'mecanografia.v1';
-  const vacio = () => ({ teclado: 'latam', actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, historial: [], letras: {}, semanas: {} });
+  const vacio = () => ({ teclado: 'latam', actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, abiertos: [], historial: [], letras: {}, semanas: {} });
+  // Antes de guardar `abiertos`, Frases se abría al superar Números.
+  const completar = d => ({ ...vacio(), abiertos: d.niveles?.numeros?.superado ? ['frases'] : [], ...d });
 
   function cargar(almacen) {
     try {
       const d = JSON.parse(almacen().getItem(CLAVE));
-      return d && typeof d === 'object' ? { ...vacio(), ...d } : vacio();
+      if (!d || typeof d !== 'object') return vacio();
+      return completar(d);
     } catch { return vacio(); }
   }
 
@@ -61,10 +64,11 @@
     try {
       const copia = JSON.parse(texto);
       if (!objeto(copia) || !Array.isArray(copia.historial)) return null;
-      const d = { ...vacio(), ...copia };
+      const d = completar(copia);
       const valida = [d.ejercicios, d.segundos, d.mejor].every(Number.isFinite)
         && d.historial.every(x => objeto(x) && [x.fecha, x.ppm, x.precision].every(Number.isFinite))
         && objeto(d.niveles) && Object.values(d.niveles).every(objeto)
+        && Array.isArray(d.abiertos)
         && cuentas(d.letras)
         && objeto(d.semanas) && Object.values(d.semanas).every(s => objeto(s) && cuentas(s.letras) && cuentas(s.pares));
       return valida ? d : null;
@@ -72,7 +76,7 @@
   }
 
   const abierto = (d, niveles, i) =>
-    i === 0 || !!d.niveles[niveles[i].id]?.superado || !!d.niveles[niveles[i - 1].id]?.superado;
+    i === 0 || d.abiertos.includes(niveles[i].id) || !!d.niveles[niveles[i].id]?.superado || !!d.niveles[niveles[i - 1].id]?.superado;
 
   g.Avances = { vacio, cargar, guardar, registrar, peores, borrarIndicadores, leerCopia, abierto };
 })(globalThis);

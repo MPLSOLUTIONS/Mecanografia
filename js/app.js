@@ -14,6 +14,8 @@
   let nivel, ej, letras = [], reloj, tildePulsada = false, mayusFijas = false, resultadoEn = 0;
 
   function guardar() {
+    // Lo ya abierto sigue abierto aunque después se agreguen niveles antes.
+    datos.abiertos = NIVELES.filter((n, i) => Avances.abierto(datos, NIVELES, i)).map(n => n.id);
     if (!Avances.guardar(almacen, datos))
       $('aviso-guardado').textContent = 'Este navegador no permite guardar datos: tus avances se perderán al cerrar la página.';
   }
@@ -245,7 +247,7 @@
 
   // ---------- Niveles ----------
   function dibujarNiveles() {
-    $('lista').replaceChildren(...NIVELES.map((n, i) => {
+    $('lista').replaceChildren(...NIVELES.flatMap((n, i) => {
       const abierto = Avances.abierto(datos, NIVELES, i);
       const mejor = datos.niveles[n.id];
       const b = crea('button');
@@ -260,7 +262,10 @@
       b.onclick = () => empezar(i, true);
       const li = crea('li');
       li.append(b);
-      return li;
+      if (!n.etapa) return li;
+      const etapa = crea('li', 'etapa');
+      etapa.append(crea('h3', '', n.etapa));
+      return [etapa, li];
     }));
   }
 
