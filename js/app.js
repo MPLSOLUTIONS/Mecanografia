@@ -20,10 +20,10 @@
 
   // ---------- Teclado ----------
   function dibujarTeclado() {
-    const muda = (texto, u, id) => {
+    const muda = (texto, u, id, dedo) => {
       const t = crea('div', 'tecla muda', texto);
       t.style.setProperty('--u', u);
-      if (id) t.dataset.id = id;
+      if (id) { t.dataset.id = id; t.dataset.dedo = dedo; }
       return t;
     };
     const filas = Teclado.DISTRIBUCIONES[datos.teclado].filas.map((teclas, f) => {
@@ -41,63 +41,39 @@
         [null, muda('Borrar', 2)],
         [muda('Tab', 1.5), muda('Intro', 1.5)],
         [muda('Bloq', 1.75), muda('', 1.25)],
-        [muda('Mayús', 1.6, 'mayus-izq'), muda('Mayús', 2.4, 'mayus-der')]
+        [muda('Mayús', 1.6, 'mayus-izq', 0), muda('Mayús', 2.4, 'mayus-der', 7)]
       ][f];
       fila.append(...[antes, ...hechas, despues].filter(Boolean));
       return fila;
     });
     const ultima = crea('div', 'fila');
-    ultima.append(muda('', 4), muda('Espacio', 7, 'espacio'), muda('', 4));
-    $('teclado').replaceChildren(...filas, ultima, manos);
+    ultima.append(muda('', 4), muda('Espacio', 7, 'espacio', 'pulgar'), muda('', 4));
+    $('teclado').replaceChildren(...filas, ultima);
   }
 
-  // Siluetas sobre el teclado: los dedos descansan en la fila central y los de `activos` llegan a su tecla.
-  const manos = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  manos.classList.add('manos');
-  let activos = {}; // dedo: id de la tecla
-  function dibujarManos() {
-    const centro = id => {
-      const t = $('teclado').querySelector(`[data-id="${id}"]`);
-      return [t.offsetLeft + t.offsetWidth / 2, t.offsetTop + t.offsetHeight / 2];
-    };
-    const [xa, base] = centro('2-0');
-    const ancho = centro('2-1')[0] - xa, alto = centro('3-0')[1] - base;
-    const quietas = [], tocan = [];
-    for (const lado of [1, -1]) {
-      const teclas = lado > 0 ? [0, 1, 2, 3] : [9, 8, 7, 6]; // de meñique a índice
-      const medio = (centro('2-' + teclas[0])[0] + centro('2-' + teclas[3])[0]) / 2 + lado * ancho * 0.3;
-      const punto = (x, y) => `${medio + lado * x * ancho} ${base + y * alto}`;
-      quietas.push(`<path d="M${punto(-1.1, 2.4)}L${punto(-0.4, 2.1)} ${punto(0.4, 2.1)} ${punto(1.1, 2.3)} ${punto(1.1, 3)} ${punto(0.6, 3.5)} ${punto(-0.6, 3.5)}Z"/>`);
-      const dedo = (n, nudillo, reposo) => {
-        const [x, y] = activos[n] && n !== 'pulgar' ? centro(activos[n]) : reposo;
-        (activos[n] ? tocan : quietas).push(`<path data-dedo="${n}" d="M${nudillo}L${x} ${y + alto * 0.12}"/>`);
-      };
-      teclas.forEach((k, i) => dedo(lado > 0 ? i : 7 - i, punto(-1.1 + i * 0.73, [2.4, 2.1, 2.1, 2.3][i]), centro('2-' + k)));
-      dedo('pulgar', punto(1.1, 3), [centro('2-' + teclas[3])[0] + lado * ancho, centro('espacio')[1]]);
-    }
-    const grosor = ancho * 0.62;
-    const grupo = (clase, formas) => `<g class="${clase}"><g class="contorno" stroke-width="${grosor + 4}">${formas}</g><g stroke-width="${grosor}">${formas}</g></g>`;
-    manos.innerHTML = grupo('quietas', quietas.join('')) + grupo('activos', tocan.join(''));
+  // Manos vistas desde arriba: la derecha es el reflejo de la izquierda.
+  function dibujarMano(id, dedos, reflejo) {
+    const dedo = (n, x, y, alto, giro) => `<rect data-dedo="${n}" x="${x}" y="${y}" width="17" height="${alto}" rx="8.5" transform="rotate(${giro} ${x + 8} 90)"/>`;
+    const formas = '<path d="M22 74C20 96 24 106 32 113Q54 124 74 113C84 105 90 92 90 74Q56 60 22 74Z"/>'
+      + dedo(dedos[0], 19, 40, 50, -13) + dedo(dedos[1], 35, 18, 72, -5) + dedo(dedos[2], 53, 9, 80, 1) + dedo(dedos[3], 71, 18, 70, 8)
+      + '<rect data-dedo="pulgar" x="72" y="50" width="18" height="56" rx="9" transform="rotate(46 81 98)"/>';
+    // El contorno va debajo de los rellenos para que dedos y palma se vean como una sola mano.
+    $(id).innerHTML = `<g${reflejo ? ' transform="matrix(-1 0 0 1 130 0)"' : ''}><g class="contorno">${formas}</g>${formas}</g>`;
   }
-  new ResizeObserver(dibujarManos).observe($('teclado'));
 
   function marcarTecla() {
-    for (const t of $('teclado').querySelectorAll('.toca,.dedo')) t.classList.remove('toca', 'dedo');
-    activos = {};
-    dibujarManos();
+    for (const t of $('practica').querySelectorAll('.toca')) t.classList.remove('toca');
     if (ej.terminado) { $('pista').textContent = ''; return; }
     const c = ej.letras[ej.pos];
     const pasos = Teclado.pulsaciones(datos.teclado, c);
     const paso = pasos[tildePulsada && pasos.length > 1 ? 1 : 0];
     if (!paso) { $('pista').textContent = ''; return; }
     const enciende = id => $('teclado').querySelector(`[data-id="${id}"]`)?.classList.add('toca');
-    if (paso.dedo !== null)
-      for (const t of $('teclado').querySelectorAll(`[data-dedo="${paso.dedo}"]`)) t.classList.add('dedo');
     enciende(paso.id);
     if (paso.mayus) enciende(paso.dedo < 4 ? 'mayus-der' : 'mayus-izq');
-    activos[paso.dedo ?? 'pulgar'] = paso.id;
-    if (paso.mayus) activos[paso.dedo < 4 ? 7 : 0] = paso.dedo < 4 ? 'mayus-der' : 'mayus-izq';
-    dibujarManos();
+    const dedos = [paso.dedo ?? 'pulgar'];
+    if (paso.mayus) dedos.push(paso.dedo < 4 ? 7 : 0);
+    for (const d of dedos) for (const r of document.querySelectorAll(`.mano [data-dedo="${d}"]`)) r.classList.add('toca');
 
     let texto;
     if (paso.dedo === null) texto = 'Espacio, con cualquiera de los pulgares';
@@ -463,6 +439,8 @@
   });
   ajustar('letra-menos', () => { datos.letra = TAMANOS[TAMANOS.indexOf(datos.letra) - 1]; });
   ajustar('letra-mas', () => { datos.letra = TAMANOS[TAMANOS.indexOf(datos.letra) + 1]; });
+  dibujarMano('mano-izq', [0, 1, 2, 3]);
+  dibujarMano('mano-der', [7, 6, 5, 4], true);
 
   function iniciar() {
     aplicarAjustes();

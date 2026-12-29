@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Práctica de mecanografía</title>
-<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con cuarenta y un niveles que se pueden elegir en cualquier orden: teclas, frases y clases por tema, como viajes, cocina, ciencia, historia, cuentos y refranes. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado que señala la tecla y, encima, siluetas de las manos que muestran el dedo, con sonidos ajustables y letra de tamaño variable. Guarda en el navegador el historial, las letras con más errores y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
+<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con cuarenta y un niveles que se pueden elegir en cualquier orden: teclas, frases y clases por tema, como viajes, cocina, ciencia, historia, cuentos y refranes. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado con las teclas pintadas según el dedo y dos manos pequeñas que muestran cuál usar, con sonidos ajustables y letra de tamaño variable. Guarda en el navegador el historial, las letras con más errores y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap">
@@ -46,7 +46,11 @@
     <p class="carrete"><b id="vivo-completado">0 %</b><span title="parte del ejercicio escrita correctamente">completado</span></p>
     <p class="pista" id="pista"></p>
   </div>
-  <div class="teclado" id="teclado" aria-hidden="true"></div>
+  <div class="puesto" aria-hidden="true">
+    <svg id="mano-izq" class="mano" viewBox="0 0 130 124"></svg>
+    <div class="teclado" id="teclado"></div>
+    <svg id="mano-der" class="mano" viewBox="0 0 130 124"></svg>
+  </div>
 </section>
 
 <section class="banda" id="niveles">
