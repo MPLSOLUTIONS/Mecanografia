@@ -3,25 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Práctica de mecanografía</title>
-<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con cuarenta y un niveles que se pueden elegir en cualquier orden: teclas, frases y clases por tema, como viajes, cocina, ciencia, historia, cuentos y refranes. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado con las teclas pintadas según el dedo y dos manos pequeñas que muestran cuál usar, con sonidos ajustables y letra de tamaño variable. Guarda en el navegador el historial, las letras con más errores y un gráfico de velocidad. También: curso de tipeo, typing tutor, test de velocidad.">
+<meta name="claude:search" content="Aplicación en español para practicar mecanografía, con cuarenta y un niveles que se pueden elegir en cualquier orden: teclas, frases y clases por tema, como viajes, cocina, ciencia, historia, cuentos y refranes. Se escribe el texto de una hoja sobre una máquina de escribir en tonos pastel con un teclado de PC o Mac que muestra qué dedo usar. Tiene páginas de práctica, niveles, avances y ajustes, y guarda en el navegador el historial y las letras con más errores. También: curso de tipeo, typing tutor, test de velocidad.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+<header class="sitio">
+  <a class="marca-sitio" href="#practicar"><svg viewBox="0 0 36 36" aria-hidden="true"><rect y="3" width="36" height="33" rx="9" fill="#7cc9a4"/><rect width="36" height="31" rx="9" fill="#cfeadb"/><path d="M11 22V10l7 7 7-7v12" fill="none" stroke="#33413b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Mecanografía</a>
+  <nav aria-label="Secciones"><a href="#practicar">Practicar</a><a href="#niveles">Niveles</a><a href="#avances">Avances</a><a href="#ajustes">Ajustes</a></nav>
+</header>
 <main>
-<section class="maquina" id="practica" aria-label="Práctica">
-  <header>
-    <h1>Práctica de mecanografía</h1>
-    <nav><a href="#niveles">Niveles</a><a href="#avances">Avances</a></nav>
-    <label for="distribucion">Teclado <select id="distribucion"></select></label>
-    <button id="sonido"></button>
-    <div class="tamano" role="group" aria-label="Tamaño de letra"><button id="letra-menos" aria-label="Achicar la letra" title="Achicar la letra">A−</button><button id="letra-mas" aria-label="Agrandar la letra" title="Agrandar la letra">A+</button></div>
-  </header>
+<section class="maquina" id="practica" data-pagina="practicar" aria-label="Practicar">
+  <div class="titulo"><h1 id="nivel-nombre"></h1><p id="nivel-meta"></p><a href="#niveles">Cambiar nivel</a></div>
 
   <div class="hoja" id="hoja">
-    <div class="titulo"><h2 id="nivel-nombre"></h2><p id="nivel-meta"></p></div>
     <div id="ejercicio">
       <div class="texto" id="texto"></div>
       <textarea id="entrada" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Escribe aquí el texto de la hoja"></textarea>
@@ -53,15 +50,16 @@
   </div>
 </section>
 
-<section class="banda" id="niveles">
-  <div class="cabeza"><h2>Niveles</h2>
+<section data-pagina="niveles" hidden>
+  <div class="cabeza"><h1>Niveles</h1>
     <p>Elige cualquiera, en el orden que quieras. Un nivel queda superado cuando terminas un ejercicio con la precisión y la velocidad que pide. La velocidad se mide en palabras por minuto (ppm), y una palabra equivale a cinco caracteres.</p>
   </div>
-  <ol id="lista"></ol>
+  <div class="cuerpo"><ol id="lista"></ol></div>
 </section>
 
-<section class="banda lila" id="avances">
-  <div class="cabeza"><h2>Avances</h2><p id="aviso-guardado">Se guardan en este navegador. Si borras sus datos de navegación, se pierden.</p></div>
+<section class="lila" data-pagina="avances" hidden>
+  <div class="cabeza"><h1>Avances</h1><p id="aviso-guardado">Se guardan en este navegador. Si borras sus datos de navegación, se pierden.</p></div>
+  <div class="cuerpo">
   <p class="nada" id="sin-datos">Termina tu primer ejercicio y aquí verás cómo sube tu velocidad.</p>
   <div id="con-datos" hidden>
     <dl class="cifras" id="cifras"></dl>
@@ -78,13 +76,27 @@
   <div class="botones"><button id="descargar">Descargar copia</button><button id="recuperar">Recuperar copia</button></div>
   <input type="file" id="archivo" accept=".json" hidden>
   <p id="aviso-copia" role="status"></p>
+  </div>
   <dialog id="confirmar" aria-labelledby="confirmar-titulo">
     <h3 id="confirmar-titulo"></h3>
     <p id="confirmar-texto"></p>
     <div class="botones"><button id="confirmar-no">Cancelar</button><button id="confirmar-si" class="principal"></button></div>
   </dialog>
 </section>
+
+<section class="crema" data-pagina="ajustes" hidden>
+  <div class="cabeza"><h1>Ajustes</h1><p>Se guardan solos y puedes cambiarlos en medio de un ejercicio sin perderlo.</p></div>
+  <div class="cuerpo ajustes">
+    <fieldset id="equipo"><legend>Tipo de teclado</legend><p class="ayuda">Elige el que tienes en tu escritorio. Con Linux, usa PC.</p></fieldset>
+    <fieldset id="teclado-idioma"><legend>Idioma del teclado</legend><p class="ayuda">En el latinoamericano, la tecla @ está en la Q. En el de España, en el 2.</p></fieldset>
+    <fieldset id="sonido"><legend>Sonido de las teclas</legend></fieldset>
+    <fieldset><legend>Tamaño de letra del ejercicio</legend>
+      <div class="tamano"><button id="letra-menos" aria-label="Achicar la letra">A−</button><button id="letra-mas" aria-label="Agrandar la letra">A+</button><p class="texto" aria-hidden="true">Así se verá el texto</p></div>
+    </fieldset>
+  </div>
+</section>
 </main>
+<footer><p>Práctica de mecanografía. Tus avances se guardan solo en este navegador.</p><a href="#avances">Descargar una copia</a></footer>
 <script src="js/teclado.js"></script>
 <script src="js/textos.js"></script>
 <script src="js/niveles.js"></script>

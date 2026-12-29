@@ -1,7 +1,7 @@
 // Avances guardados en este navegador.
 (function (g) {
   const CLAVE = 'mecanografia.v1';
-  const vacio = () => ({ teclado: 'latam', sonido: 1, letra: 1, actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, historial: [], letras: {}, semanas: {} });
+  const vacio = () => ({ teclado: 'latam', equipo: 'pc', sonido: 1, letra: 1, actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, historial: [], letras: {}, semanas: {} });
 
   function cargar(almacen) {
     try {
