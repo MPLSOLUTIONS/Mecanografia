@@ -46,7 +46,7 @@ dl div{display:flex;flex-direction:column-reverse}
 .rodillo{height:26px;border-radius:6px;background:linear-gradient(#dcebe3,#bcd8ca 45%,#abcbbb);box-shadow:0 6px 0 var(--hondo)}
 .cubierta{display:grid;grid-template-columns:repeat(3,104px) minmax(0,1fr);align-items:center;gap:12px;padding:20px 0 14px}
 .carrete{width:104px;height:104px;border-radius:50%;background:var(--tecla);border:7px solid var(--hondo);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
-.carrete b{font-size:24px;font-variant-numeric:tabular-nums}.carrete span{font-size:13px}
+.carrete b{font-size:24px;white-space:nowrap;font-variant-numeric:tabular-nums}.carrete span{font-size:13px}
 .pista{text-align:center;font-size:clamp(16px,2.3vw,20px);line-height:1.35}
 
 .teclado{background:var(--hondo);border-radius:14px;padding:clamp(6px,1.4vw,14px);display:grid;gap:clamp(3px,.6vw,6px);user-select:none}
@@ -75,7 +75,6 @@ ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min
 #lista .marca{text-align:right}
 #lista .marca strong{display:block;color:var(--tinta)}
 #lista [aria-current] .num,#lista [aria-current] b{color:var(--acento)}
-#lista button:disabled{cursor:not-allowed}#lista button:disabled .num,#lista button:disabled b{color:var(--gris);font-weight:500}
 
 .lila{background:var(--lila);--linea:#d5cde3;--acento:#6d5a9c}
 .nada{font-size:20px;border-top:1px solid var(--linea);padding-top:20px}

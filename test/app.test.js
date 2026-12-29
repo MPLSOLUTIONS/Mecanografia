@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-for (const f of ['teclado', 'niveles', 'motor', 'avances']) require(`../js/${f}.js`);
+for (const f of ['teclado', 'textos', 'niveles', 'motor', 'avances']) require(`../js/${f}.js`);
 const { NIVELES, generar, palabrasDe } = globalThis.Niveles;
-const { Teclado, Motor, Avances } = globalThis;
+const { Teclado, Textos, Motor, Avances } = globalThis;
 
 test('cada ejercicio se puede escribir en las dos distribuciones', () => {
   for (let i = 0; i < NIVELES.length; i++)
@@ -13,6 +13,16 @@ test('cada ejercicio se puede escribir en las dos distribuciones', () => {
       for (const d of Object.keys(Teclado.DISTRIBUCIONES))
         for (const c of texto) assert.ok(Teclado.pulsaciones(d, c).length, `${NIVELES[i].id} ${d}: «${c}»`);
     }
+});
+
+test('todas las frases y textos se pueden escribir, sin repetidos', () => {
+  for (const [id, [cuantos, lista]] of Object.entries(Textos)) {
+    assert.ok(NIVELES.some(n => n.id === id), id);
+    assert.ok(lista.length > cuantos, id);
+    assert.equal(new Set(lista).size, lista.length, id);
+    for (const frase of lista) for (const d of Object.keys(Teclado.DISTRIBUCIONES)) for (const c of frase)
+      assert.ok(Teclado.pulsaciones(d, c).length, `${id} ${d}: «${c}» en ${frase}`);
+  }
 });
 
 test('los primeros niveles solo usan letras ya aprendidas y hay palabras de sobra', () => {
@@ -64,32 +74,16 @@ test('las pausas largas cuentan como cinco segundos', () => {
   assert.equal(e.medir(600000).segundos, 5);
 });
 
-test('superar un nivel abre el siguiente, y los avances se recuperan', () => {
+test('los avances se guardan y se recuperan', () => {
   const caja = {};
   const almacen = () => ({ getItem: k => caja[k] ?? null, setItem: (k, v) => { caja[k] = v; } });
   const d = Avances.cargar(almacen);
-  assert.equal(Avances.abierto(d, NIVELES, 1), false);
   Avances.registrar(d, NIVELES[0], { ppm: 3, precision: 99, segundos: 10 }, false, 1);
-  assert.equal(Avances.abierto(d, NIVELES, 1), false);
   Avances.registrar(d, NIVELES[0], { ppm: 20, precision: 99, segundos: 10 }, true, 2);
   Avances.guardar(almacen, d);
   const otra = Avances.cargar(almacen);
-  assert.equal(Avances.abierto(otra, NIVELES, 1), true);
-  assert.equal(Avances.abierto(otra, NIVELES, 2), false);
   assert.equal(otra.historial.length, 2);
-});
-
-test('un nivel ya abierto sigue abierto aunque se agreguen niveles antes', () => {
-  const abre = (d, id) => Avances.abierto(d, NIVELES, NIVELES.findIndex(n => n.id === id));
-  const cargar = d => Avances.cargar(() => ({ getItem: () => JSON.stringify(d) }));
-  const viejo = cargar({ niveles: { numeros: { superado: true } } }); // guardado sin `abiertos`
-  assert.equal(abre(viejo, 'combinaciones'), true);
-  assert.equal(abre(viejo, 'teclado'), false);
-  assert.equal(abre(viejo, 'frases'), true);
-  assert.equal(abre(viejo, 'textos'), false);
-  assert.equal(abre(cargar({ niveles: { frases: { superado: true } } }), 'textos'), true);
-  const nuevo = cargar({ niveles: { numeros: { superado: true } }, abiertos: ['numeros'] });
-  assert.equal(abre(nuevo, 'frases'), false);
+  assert.deepEqual(otra.niveles.inicio, { superado: true, ppm: 20, precision: 99 });
 });
 
 test('si el navegador no deja guardar, la app sigue', () => {
@@ -117,7 +111,6 @@ test('cuenta los errores por letra, los suma y se pueden borrar sin perder nivel
 
   Avances.borrarIndicadores(d);
   assert.deepEqual({ ...d, niveles: {} }, { ...Avances.vacio(), teclado: 'espana' });
-  assert.equal(Avances.abierto(d, NIVELES, 1), true);
 });
 
 test('completado es la parte que queda bien escrita, y corregir la sube', () => {
@@ -158,8 +151,6 @@ test('guarda todo el historial y agrupa las letras por semana, de lunes a doming
 test('acepta copias del formato anterior y rechaza archivos que no son una copia', () => {
   const { semanas, ...anterior } = Avances.vacio();
   assert.deepEqual(Avances.leerCopia(JSON.stringify(anterior)), Avances.vacio());
-  const conNumeros = { historial: [], niveles: { numeros: { superado: true } } };
-  assert.deepEqual(Avances.leerCopia(JSON.stringify(conNumeros)).abiertos, ['frases']);
   for (const malo of ['', 'hola', 'null', '[]', '{}', '{"historial":[{}]}', '{"historial":[],"letras":{"a":3}}', '{"historial":[],"semanas":{"x":{}}}'])
     assert.equal(Avances.leerCopia(malo), null, malo);
 });

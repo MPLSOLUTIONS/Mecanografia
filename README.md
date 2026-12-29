@@ -6,7 +6,7 @@ App web en español para practicar mecanografía y aprender a escribir sin mirar
 
 ## Qué hace
 
-- Tiene veinte niveles en cuatro etapas, desde las primeras teclas hasta textos largos. Cada uno se abre al alcanzar la precisión y la velocidad que pide el anterior.
+- Tiene cuarenta y un niveles en seis etapas, desde las primeras teclas hasta textos a 60 palabras por minuto, con clases por tema como viajes, cocina, ciencia o historia. Se pueden elegir en cualquier orden, y cada uno tiene su meta de precisión y velocidad.
 - Muestra en pantalla la tecla que toca y el dedo que corresponde, en teclado latinoamericano o de España.
 - Suena distinto cuando aciertas y cuando te equivocas, y permite borrar para corregir.
 - Muestra tu velocidad, tu precisión y las letras en que más fallas.
@@ -23,7 +23,8 @@ No hay que instalar ni compilar nada.
 
 ## Archivos
 
-- `js/niveles.js`: niveles, metas, palabras y textos.
+- `js/niveles.js`: niveles, metas y ejercicios de teclas y palabras.
+- `js/textos.js`: frases y textos de cada clase.
 - `js/teclado.js`: distribuciones latinoamericana y de España, y el dedo de cada tecla.
 - `js/motor.js`: cálculo de velocidad y precisión.
 - `js/sonido.js`: sonido de las teclas.
