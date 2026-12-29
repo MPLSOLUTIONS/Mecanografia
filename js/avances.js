@@ -2,12 +2,14 @@
 (function (g) {
   const CLAVE = 'mecanografia.v1';
   const MAX_HISTORIAL = 500;
-  const vacio = () => ({ teclado: 'latam', actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, historial: [], letras: {} });
+  const vacio = () => ({ teclado: 'latam', actual: null, ejercicios: 0, segundos: 0, mejor: 0, niveles: {}, abiertos: [], historial: [], letras: {} });
 
   function cargar(almacen) {
     try {
       const d = JSON.parse(almacen().getItem(CLAVE));
-      return d && typeof d === 'object' ? { ...vacio(), ...d } : vacio();
+      if (!d || typeof d !== 'object') return vacio();
+      // Antes de guardar `abiertos`, Frases se abría al superar Números.
+      return { ...vacio(), abiertos: d.niveles?.numeros?.superado ? ['frases'] : [], ...d };
     } catch { return vacio(); }
   }
 
@@ -43,7 +45,7 @@
   }
 
   const abierto = (d, niveles, i) =>
-    i === 0 || !!d.niveles[niveles[i].id]?.superado || !!d.niveles[niveles[i - 1].id]?.superado;
+    i === 0 || d.abiertos.includes(niveles[i].id) || !!d.niveles[niveles[i].id]?.superado || !!d.niveles[niveles[i - 1].id]?.superado;
 
   g.Avances = { vacio, cargar, guardar, registrar, peores, borrarIndicadores, abierto };
 })(globalThis);

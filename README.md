@@ -6,7 +6,7 @@ App web en español para practicar mecanografía y aprender a escribir sin mirar
 
 ## Qué hace
 
-- Tiene quince niveles, desde las primeras teclas hasta textos largos. Cada uno se abre al alcanzar la precisión y la velocidad que pide el anterior.
+- Tiene diecisiete niveles en cuatro etapas, desde las primeras teclas hasta textos largos. Cada uno se abre al alcanzar la precisión y la velocidad que pide el anterior.
 - Muestra en pantalla la tecla que toca y el dedo que corresponde, en teclado latinoamericano o de España.
 - Suena distinto cuando aciertas y cuando te equivocas, y permite borrar para corregir.
 - Muestra tu velocidad, tu precisión y las letras en que más fallas.

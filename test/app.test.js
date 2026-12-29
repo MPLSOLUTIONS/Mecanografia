@@ -79,6 +79,17 @@ test('superar un nivel abre el siguiente, y los avances se recuperan', () => {
   assert.equal(otra.historial.length, 2);
 });
 
+test('un nivel ya abierto sigue abierto aunque se agreguen niveles antes', () => {
+  const abre = (d, id) => Avances.abierto(d, NIVELES, NIVELES.findIndex(n => n.id === id));
+  const cargar = d => Avances.cargar(() => ({ getItem: () => JSON.stringify(d) }));
+  const viejo = cargar({ niveles: { numeros: { superado: true } } }); // guardado sin `abiertos`
+  assert.equal(abre(viejo, 'combinaciones'), true);
+  assert.equal(abre(viejo, 'teclado'), false);
+  assert.equal(abre(viejo, 'frases'), true);
+  const nuevo = cargar({ niveles: { numeros: { superado: true } }, abiertos: ['numeros'] });
+  assert.equal(abre(nuevo, 'frases'), false);
+});
+
 test('si el navegador no deja guardar, la app sigue', () => {
   const roto = () => { throw new Error('bloqueado'); };
   assert.deepEqual(Avances.cargar(roto), Avances.vacio());
