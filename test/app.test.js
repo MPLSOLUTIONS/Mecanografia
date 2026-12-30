@@ -128,6 +128,9 @@ test('cuenta los errores por letra, los suma y se pueden borrar sin perder nivel
   Avances.registrar(d, NIVELES[0], r, true, 1, letras);
   Avances.registrar(d, NIVELES[0], r, true, 2, { a: [1, 1], s: [3, 3] });
   assert.deepEqual(Avances.peores(d.letras), [['s', [4, 3, 100, 1]], ['a', [3, 2, 100, 1]]]);
+  // Por acierto: «b» falla menos veces que «s», pero acierta menos; a igual acierto va antes la de más errores.
+  // «q» y «x» tienen el peor acierto, pero aparecieron menos de 20 veces y van al final.
+  assert.deepEqual(Avances.peores({ q: [19, 18], x: [1, 1], s: [100, 30], b: [20, 10], c: [40, 20], d: [50, 0] }, true).map(([c]) => c), ['c', 'b', 's', 'x', 'q']);
 
   Avances.borrarIndicadores(d);
   assert.deepEqual({ ...d, niveles: {} }, { ...Avances.vacio(), teclado: 'espana', sonido: 0, letra: 1.3 });
