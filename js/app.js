@@ -320,7 +320,7 @@
       const aciertos = Math.floor(100 * (veces - mal) / veces);
       const tr = crea('tr');
       tr.append(crea('td', '', c === ' ' ? 'espacio' : c), crea('td', '', mal), crea('td', '', veces), crea('td'));
-      tr.lastChild.append(crea('span', color(aciertos), aciertos + ' %'));
+      tr.lastChild.append(max && Avances.pocosDatos(veces) ? 'pocos datos' : crea('span', color(aciertos), aciertos + ' %'));
       return tr;
     }));
   }

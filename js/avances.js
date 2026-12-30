@@ -45,9 +45,13 @@
     sumar(semana.pares, pares);
   }
 
-  // Letras falladas, de más a menos errores o, con `porAcierto`, de menor a mayor porcentaje de acierto.
+  // Con pocas apariciones, un solo error hunde el porcentaje de acierto.
+  const pocosDatos = veces => veces < 20;
+
+  // Letras falladas, de más a menos errores o, con `porAcierto`, de menor a mayor porcentaje de acierto
+  // y con las de pocos datos al final.
   const peores = (letras, porAcierto) => Object.entries(letras).filter(([, [, mal]]) => mal)
-    .sort(([, a], [, b]) => (porAcierto ? b[1] / b[0] - a[1] / a[0] : 0) || b[1] - a[1] || a[0] - b[0]);
+    .sort(([, a], [, b]) => (porAcierto ? pocosDatos(a[0]) - pocosDatos(b[0]) || b[1] / b[0] - a[1] / a[0] : 0) || b[1] - a[1] || a[0] - b[0]);
 
   // El historial repartido por sección. Una sección va desde el nivel que trae `etapa` hasta la siguiente.
   function porEtapa(historial, niveles) {
@@ -83,5 +87,5 @@
     } catch { return null; }
   }
 
-  g.Avances = { vacio, cargar, guardar, registrar, peores, porEtapa, borrarIndicadores, leerCopia };
+  g.Avances = { vacio, cargar, guardar, registrar, pocosDatos, peores, porEtapa, borrarIndicadores, leerCopia };
 })(globalThis);
