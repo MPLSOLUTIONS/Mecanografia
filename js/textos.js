@@ -1,8 +1,8 @@
-// Frases y textos de cada nivel, uno por línea: [cuántos lleva cada ejercicio, lista].
+// Frases y textos de cada nivel, uno por línea. Cuántos lleva cada ejercicio depende de `largo`, en niveles.js.
 (function (g) {
   const lista = s => s.trim().split('\n');
   g.Textos = {
-    dia: [4, lista(`
+    dia: lista(`
 Nos vemos mañana a las ocho.
 ¿Quieres que pase a buscarte?
 Voy saliendo de la casa ahora.
@@ -43,8 +43,34 @@ Dale un abrazo a tu mamá de mi parte.
 Me voy a dormir, estoy muy cansado.
 ¡Apúrate, que perdemos el bus!
 Después te llamo y te cuento todo.
-`)],
-    trabajo: [4, lista(`
+`),
+    preguntas: lista(`
+¿Cómo te llamas? Me llamo Rosario.
+¿Qué hora es? Son casi las nueve.
+¿Dónde vives ahora? Cerca del parque.
+¿Tienes hambre? Un poco, la verdad.
+¿Quién toca la puerta? Es el cartero.
+¿Cuándo vuelves? El próximo jueves.
+¿Te gustó el libro? Sí, muchísimo.
+¿Hace frío afuera? Lleva una chaqueta.
+¿Cuánto cuesta esta? Está en oferta.
+¿Por qué te ríes? Me acordé de algo.
+¿Vas en bus? No, prefiero caminar.
+¿Quieres té o café? Té, por favor.
+¿Falta mucho? Quedan dos cuadras.
+¿De quién es este gato? De mi vecina.
+¿Sabes nadar? Aprendí hace poco.
+¿Cuál prefieres? La camisa azul.
+¿Hay alguien en casa? Creo que no.
+¿Qué soñaste anoche? No me acuerdo.
+¿Puedo pasar? Claro, adelante.
+¿Terminaste la tarea? Me falta una página.
+¿Dónde guardaste el mapa? En la mochila.
+¿Vienes solo? No, viene mi hermano.
+¿Cómo estuvo el viaje? Largo, pero bonito.
+¿Me ayudas con esto? Por supuesto.
+`),
+    trabajo: lista(`
 Quedo atento a tus comentarios.
 Adjunto el informe que me pediste ayer.
 ¿Podemos mover la reunión al jueves?
@@ -85,8 +111,8 @@ Revisemos juntos el contrato antes de firmarlo.
 Hoy trabajo desde la casa, pero estoy conectado.
 Cualquier duda, me escribes o me llamas.
 Saludos cordiales y que tengas un buen fin de semana.
-`)],
-    refranes: [4, lista(`
+`),
+    refranes: lista(`
 Más vale pájaro en mano que cien volando.
 A quien madruga, Dios lo ayuda.
 No dejes para mañana lo que puedes hacer hoy.
@@ -111,8 +137,8 @@ El que ríe último, ríe mejor.
 En boca cerrada no entran moscas.
 Del dicho al hecho hay mucho trecho.
 A falta de pan, buenas son tortas.
-`)],
-    frases: [3, lista(`
+`),
+    frases: lista(`
 El viento del sur trajo olor a lluvia y a tierra mojada.
 Guardó la carta en un cajón y nunca volvió a leerla.
 Los domingos, el barrio entero huele a pan recién hecho.
@@ -153,8 +179,30 @@ La lluvia golpeaba el techo mientras preparábamos el té.
 Nadie recuerda quién plantó el viejo nogal de la plaza.
 Cada error te muestra qué tecla necesita más atención.
 El gato saltó la muralla y desapareció entre los jazmines.
-`)],
-    viajes: [3, lista(`
+`),
+    dialogos: lista(`
+Ana gritó: "¡Espérame en la esquina!".
+"No tengo prisa", respondió el abuelo.
+"¿Y las llaves?", preguntó Luis, preocupado.
+El guardia dijo: "Está cerrado, vuelva mañana".
+"¡Lo encontré!", exclamó la niña.
+"Pasa, está abierto", se oyó desde adentro.
+Marta susurró: "No hagas ruido, que duermen".
+"¿Seguro que es por aquí?", insistió Diego.
+"¡Qué sorpresa!", dijo ella al abrir la caja.
+El doctor explicó: "Con reposo se le pasará".
+"Yo no fui", murmuró el más pequeño.
+"¿Otra vez tarde?", reclamó la profesora.
+"Tranquilo, hay tiempo", contestó Julia.
+El chofer avisó: "¡Última parada!".
+"¿Me guardas un secreto?", preguntó Hugo.
+"Depende", le respondió su hermana.
+"¡Cuidado con el escalón!", advirtió Pedro.
+La vecina comentó: "Parece que va a llover".
+"Te lo dije", repitió Elena, sonriendo.
+"Entonces, ¿quedamos a las siete?", escribió él.
+`),
+    viajes: lista(`
 ¿Me puede indicar cómo llegar a la estación de trenes?
 Hicimos la maleta en diez minutos y salimos corriendo.
 El vuelo se retrasó dos horas por culpa de la neblina.
@@ -171,8 +219,8 @@ Compramos el mapa de papel y resultó más útil que el teléfono.
 En la frontera nos pidieron abrir todas las mochilas.
 La mejor foto del viaje la tomó un desconocido.
 Volvimos cansados, quemados por el sol y con ganas de regresar.
-`)],
-    cocina: [3, lista(`
+`),
+    cocina: lista(`
 Pica la cebolla bien fina y dórala a fuego lento.
 Agrega el caldo de a poco y revuelve sin parar.
 Deja reposar la masa una hora, tapada con un paño húmedo.
@@ -189,8 +237,8 @@ Retira la olla del fuego cuando empiece a hervir la leche.
 Lava bien las hojas verdes y sécalas antes de aliñarlas.
 El arroz queda graneado si no lo revuelves mientras se cocina.
 Guarda las sobras en un frasco y cómelas al día siguiente.
-`)],
-    deportes: [3, lista(`
+`),
+    deportes: lista(`
 El arquero voló hacia su izquierda y sacó la pelota del ángulo.
 Entrenar tres veces por semana es mejor que hacerlo todo el domingo.
 La nadadora tocó la pared medio segundo antes que su rival.
@@ -207,8 +255,8 @@ La escaladora buscó un apoyo con la punta del pie y siguió subiendo.
 Un equipo de básquetbol juega con cinco personas en la cancha.
 El árbitro miró la repetición y anuló la jugada.
 Terminó última, pero cruzó la meta con los brazos en alto.
-`)],
-    naturaleza: [3, lista(`
+`),
+    naturaleza: lista(`
 El colibrí puede volar hacia atrás y quedarse quieto en el aire.
 Las raíces de los árboles sujetan la tierra cuando llueve mucho.
 Un pulpo tiene tres corazones y la sangre azul.
@@ -225,8 +273,8 @@ Un gato duerme más de la mitad del día.
 Las tortugas marinas vuelven a la playa donde nacieron.
 El puma caza de noche y evita a las personas.
 Cada copo de nieve se forma alrededor de una partícula de polvo.
-`)],
-    ciencia: [3, lista(`
+`),
+    ciencia: lista(`
 La luz del Sol tarda unos ocho minutos en llegar a la Tierra.
 El agua hierve a menor temperatura en lo alto de una montaña.
 Júpiter es el planeta más grande del sistema solar.
@@ -243,8 +291,8 @@ Las vacunas enseñan al cuerpo a reconocer una enfermedad.
 Un año luz mide distancia, no tiempo.
 Las plantas usan la luz para fabricar su propio alimento.
 Los telescopios del desierto de Atacama observan galaxias lejanas.
-`)],
-    historia: [3, lista(`
+`),
+    historia: lista(`
 Los egipcios escribían sobre papiro, hecho con una planta del Nilo.
 La imprenta de Gutenberg cambió la forma de compartir ideas.
 Los incas construyeron caminos que cruzaban toda la cordillera.
@@ -261,8 +309,8 @@ Los vikingos navegaban en barcos largos y livianos.
 El canal de Panamá abrió en 1914 y acortó el viaje entre dos océanos.
 Antes del correo electrónico, una carta podía tardar meses en llegar.
 Los primeros Juegos Olímpicos modernos se celebraron en Atenas.
-`)],
-    geografia: [3, lista(`
+`),
+    geografia: lista(`
 Chile limita al norte con Perú y al este con Bolivia y Argentina.
 El Amazonas cruza la selva más extensa del mundo.
 La capital de Australia es Canberra, no Sídney.
@@ -279,8 +327,8 @@ El Nilo atraviesa el desierto y desemboca en el Mediterráneo.
 Japón está formado por miles de islas.
 Bolivia y Paraguay son los únicos países de Sudamérica sin costa.
 Punta Arenas mira al estrecho de Magallanes y a sus vientos.
-`)],
-    tecnologia: [3, lista(`
+`),
+    tecnologia: lista(`
 Guarda una copia de tus archivos en otro lugar.
 La batería dura más si bajas el brillo de la pantalla.
 Usa una clave distinta para cada cuenta importante.
@@ -297,8 +345,8 @@ La cámara reconoce la cara, salvo cuando uso lentes oscuros.
 ¿Probaste apagarlo y encenderlo de nuevo?
 Un buen diseño se nota porque nadie necesita instrucciones.
 La impresora tiene papel, tinta y ninguna intención de funcionar.
-`)],
-    salud: [3, lista(`
+`),
+    salud: lista(`
 Dormir bien mejora la memoria y el ánimo.
 Levántate de la silla cada hora y estira la espalda.
 Tomar agua durante el día ayuda a concentrarse.
@@ -315,8 +363,8 @@ Deja el teléfono lejos de la cama y dormirás mejor.
 Reír un buen rato relaja todo el cuerpo.
 Subir por la escalera es un ejercicio gratis.
 Si el dolor no pasa, pide hora con un especialista.
-`)],
-    arte: [3, lista(`
+`),
+    arte: lista(`
 La guitarra estaba desafinada, pero la canción sonó preciosa.
 Violeta Parra bordaba arpilleras además de escribir canciones.
 La película termina justo cuando empieza a llover.
@@ -333,8 +381,8 @@ Escuché ese disco tantas veces que lo sé de memoria.
 El escultor vio un caballo donde los demás veían una piedra.
 La mejor parte del concierto fue el silencio del final.
 Cada fotografía guarda un segundo que no vuelve.
-`)],
-    dinero: [3, lista(`
+`),
+    dinero: lista(`
 Anota tus gastos durante un mes y verás dónde se va el dinero.
 ¿Me puede hacer un descuento si pago en efectivo?
 Compara los precios antes de comprar algo caro.
@@ -351,8 +399,170 @@ El negocio empezó en una cocina y hoy tiene tres locales.
 Lo barato sale caro cuando hay que comprarlo dos veces.
 ¿Cuántas cuotas sin interés ofrece esta tarjeta?
 Un préstamo se entiende mejor cuando sumas todo lo que pagarás.
-`)],
-    largas: [2, lista(`
+`),
+    familia: lista(`
+Mi papá prepara el desayuno los domingos.
+La tía Carmen siempre llega con un queque recién hecho.
+Los primos se quedaron a dormir y nadie durmió.
+Hay que ordenar la pieza antes de salir a jugar.
+Mi hermana menor ya camina sola por toda la casa.
+Colgamos la ropa en el patio aprovechando el sol.
+La abuela cuenta las mismas historias y todos la escuchamos.
+Cambiamos los muebles de lugar y ahora entra más luz.
+¿A quién le toca lavar los platos hoy?
+El bebé se ríe cada vez que el perro estornuda.
+Nos sentamos a la mesa sin teléfonos y conversamos largo rato.
+Mi mamá aprendió a tejer mirando a su madrina.
+La gotera del baño sonó toda la noche.
+Guardamos las cartas antiguas en una caja de zapatos.
+El sillón viejo es el favorito de toda la familia.
+Cuando se corta la luz, jugamos a las cartas con velas.
+`),
+    estudios: lista(`
+Repasa tus apuntes el mismo día y recordarás mucho más.
+La profesora dejó una pregunta sin responder en la pizarra.
+El examen tiene cuatro partes y dura dos horas.
+Estudiar un poco cada día funciona mejor que hacerlo de noche.
+Me senté adelante para escuchar mejor la clase.
+¿Entendiste el ejercicio o lo vemos juntos?
+La biblioteca está llena la semana antes de las pruebas.
+Subraya solo lo importante y escribe un resumen corto.
+El grupo se dividió el trabajo y se juntó el sábado.
+Aprendí más explicando la materia que leyéndola.
+Entregó el ensayo cinco minutos antes del plazo.
+Haz una pausa breve después de media hora de lectura.
+La nota subió porque corregí los errores del borrador.
+Los lápices de colores ayudan a separar las ideas.
+Ganó una beca y se fue a estudiar a otra ciudad.
+Una buena pregunta vale tanto como una buena respuesta.
+`),
+    transporte: lista(`
+El metro va lleno a las ocho de la mañana.
+La ciclovía cruza el parque y llega hasta el centro.
+Se cortó el semáforo y un carabinero ordenó el tránsito.
+Bájate en la próxima parada y camina dos cuadras.
+El taxista conocía un atajo para evitar el taco.
+Hay un paso de cebra frente al colegio.
+La micro pasó de largo porque venía repleta.
+Usa el casco aunque el viaje sea corto.
+Cerraron la avenida por la maratón del domingo.
+El ascensor del edificio lleva una semana detenido.
+Cargué la tarjeta y corrí para alcanzar el tren.
+La plaza tiene bancas nuevas y árboles jóvenes.
+¿Este bus llega hasta el hospital?
+Estacionar en el centro cuesta más que el almuerzo.
+El puente une los dos lados de la ciudad.
+De noche, las calles vacías parecen más anchas.
+`),
+    ambiente: lista(`
+Separar la basura en casa toma solo un minuto.
+Una botella de vidrio se puede reciclar muchas veces.
+Cierra la llave mientras te lavas los dientes.
+Los humedales limpian el agua y protegen a las aves.
+Llevamos bolsas de tela a la feria todas las semanas.
+El compost convierte restos de comida en tierra fértil.
+Plantaron árboles nativos en la ladera del cerro.
+La energía del sol calienta el agua de la ducha.
+Apagar las luces que no usas ahorra dinero y energía.
+Los voluntarios sacaron cien kilos de basura de la playa.
+Reparar un aparato es mejor que comprar otro nuevo.
+El viento mueve las turbinas que iluminan el pueblo.
+Un río limpio vuelve a tener peces y ranas.
+Las abejas necesitan jardines con flores todo el año.
+Compartir el auto reduce el ruido y el humo.
+Cuidar el agua es tarea de todos, no solo del verano.
+`),
+    negocios: lista(`
+La primera clienta llegó antes de abrir la tienda.
+Un buen servicio trae más ventas que un gran letrero.
+Calcula tus costos antes de fijar el precio.
+Empezaron vendiendo galletas a los vecinos del edificio.
+El socio puso el capital y ella puso la idea.
+Responde los reclamos con calma y ofrece una solución.
+El inventario no coincide con lo que hay en la bodega.
+Abrimos un segundo local cerca de la universidad.
+La reunión con el banco salió mejor de lo esperado.
+Escucha a tus clientes antes de cambiar el producto.
+El proveedor prometió entregar el pedido el martes.
+Una marca se construye cumpliendo lo que promete.
+Las ventas suben en diciembre y bajan en febrero.
+Contrataron a dos personas para atender en la caja.
+Fracasó con su primer negocio y aprendió mucho del error.
+¿Aceptan pagos con tarjeta o solo transferencia?
+`),
+    juegos: lista(`
+Me quedé sin vidas justo antes del jefe final.
+Armamos un rompecabezas de mil piezas en tres noches.
+¿Jugamos otra partida o guardamos el tablero?
+El ajedrez enseña a pensar varias jugadas adelante.
+Guarda la partida antes de entrar al castillo.
+Mi prima colecciona estampillas de todos los continentes.
+La consola se calentó después de cinco horas de juego.
+Aprendió a tejer mirando videos y ya hizo dos bufandas.
+El dado cayó debajo del sillón y mostró un seis.
+Encontré un mapa secreto detrás de la cascada.
+Los domingos salimos a volantear al cerro.
+Pintar figuras pequeñas exige buen pulso y mucha luz.
+El equipo azul defendió la torre hasta el último segundo.
+Sacó la carta que necesitaba y ganó la ronda.
+Escapamos de la sala con dos minutos de sobra.
+Un buen pasatiempo te hace olvidar la hora.
+`),
+    mitos: lista(`
+Dicen que el Caleuche navega de noche con las luces encendidas.
+Ícaro voló demasiado cerca del sol y se derritió la cera.
+La Llorona recorre el río buscando a sus hijos.
+El Minotauro vivía en el centro de un laberinto.
+Pandora abrió la caja y solo quedó adentro la esperanza.
+El Trauco se esconde en los bosques de Chiloé.
+Ulises se amarró al mástil para escuchar a las sirenas.
+Según la leyenda, El Dorado era una ciudad cubierta de oro.
+El dragón guardaba el tesoro bajo siete llaves de hierro.
+La Pincoya baila frente al mar y anuncia buena pesca.
+Thor golpeaba las nubes con su martillo y nacían los truenos.
+Al convertirse en piedra, el gigante formó la montaña.
+Medusa tenía serpientes en lugar de cabello.
+La abuela asegura que vio un duende junto al pozo.
+El ave fénix renace de sus propias cenizas.
+Rómulo y Remo fueron criados por una loba.
+`),
+    tramites: lista(`
+Saca un número y espera a que te llamen.
+La cédula vence este año y hay que renovarla.
+Lee el contrato completo antes de firmarlo.
+Falta un timbre en la segunda hoja del formulario.
+La oficina atiende hasta las dos de la tarde.
+Presentó el reclamo por escrito y guardó una copia.
+El juez escuchó a las dos partes antes de decidir.
+¿Qué documentos necesito para inscribir el auto?
+Todas las personas son iguales ante la ley.
+El notario revisó las firmas una por una.
+Pide hora por internet y evita la fila.
+El certificado llega al correo en pocos minutos.
+Un testigo confirmó la versión de la vecina.
+La multa baja si la pagas dentro del plazo.
+El arrendatario avisó con un mes de anticipación.
+Guarda los comprobantes durante varios años.
+`),
+    chile: lista(`
+En septiembre se elevan volantines en todos los cerros.
+La once se toma con pan, palta y té bien caliente.
+La cueca se baila con pañuelo y mucha energía.
+En Valparaíso, los ascensores suben los cerros desde 1883.
+El pastel de choclo se sirve en una fuente de greda.
+Los palafitos de Castro se levantan sobre el agua.
+Un completo lleva tomate, palta y mayonesa.
+La Tirana reúne a miles de bailarines cada julio.
+Neruda juntaba caracolas y mascarones en Isla Negra.
+En el sur llueve tanto que nadie sale sin parka.
+La empanada de pino lleva huevo, aceituna y pasas.
+Pomaire es famoso por sus artesanos de la greda.
+El copihue es la flor nacional y crece en los bosques del sur.
+La vendimia llena de fiesta los valles en otoño.
+En Chiloé, el curanto se cocina con piedras calientes.
+Las Torres del Paine cambian de color al amanecer.
+`),
+    largas: lista(`
 Cuando terminó la reunión, guardamos los papeles, apagamos las luces y bajamos a tomar un café.
 Si mañana no llueve, iremos a la playa temprano, llevaremos fruta y volveremos antes de que anochezca.
 Mi abuelo, que nunca tuvo prisa, regaba el jardín cada tarde y le hablaba a los rosales en voz baja.
@@ -393,49 +603,49 @@ El museo abre de martes a domingo, la entrada es gratuita y las visitas guiadas 
 Se sentó junto a la ventana, pidió un té con limón y sacó del bolso un cuaderno lleno de dibujos.
 Con las primeras lluvias aparecen los hongos en el bosque, y la gente del pueblo sale a buscarlos con canastos.
 Aquel invierno fue tan frío que el agua de la fuente se congeló y los niños patinaban camino a la escuela.
-`)],
-    textos: [1, lista(`
+`),
+    textos: lista(`
 La panadería de la esquina abre cuando todavía es de noche. El dueño enciende el horno, amasa sin apuro y deja la radio a bajo volumen. A las siete, la primera clienta ya espera en la puerta con su bolsa de tela y las monedas justas.
-Dicen que el faro sigue funcionando aunque nadie vive en la isla. Cada noche la luz gira sobre el agua oscura y los pescadores la saludan con la mano, como si alguien pudiera verlos desde arriba.
+Dicen que el faro sigue funcionando aunque nadie vive en la isla. Cada noche la luz gira sobre el agua oscura y los pescadores la saludan con la mano, como si alguien pudiera verlos desde arriba. Nunca faltó una respuesta desde el mar.
 Para cuidar una planta no basta con regarla. Hay que mirar las hojas, tocar la tierra y moverla hacia la luz cuando llega el invierno. Con el tiempo uno aprende a notar lo que necesita antes de que empiece a marchitarse.
 El mercado estaba lleno de colores y de voces. Había montones de naranjas, canastos con hierbas y una señora que vendía flores envueltas en papel de diario. Compramos poco, pero nos quedamos toda la mañana conversando.
 Mi primer computador hacía tanto ruido que despertaba a toda la casa. Yo escribía cuentos hasta tarde, con una manta encima para tapar la luz, y al día siguiente llegaba a clases con los ojos rojos y una historia nueva.
-Las ballenas pasan frente a la costa todos los años. Los vecinos suben al cerro con binoculares y termos de té, y cuando aparece la primera cola sobre el agua, incluso los más serios aplauden como niños.
+Las ballenas pasan frente a la costa todos los años. Los vecinos suben al cerro con binoculares y termos de té, y cuando aparece la primera cola sobre el agua, incluso los más serios aplauden como niños. No todos tienen dueño.
 Caminar es una forma tranquila de pensar. Los problemas que parecen enormes frente a una pantalla se vuelven más pequeños después de unas cuadras, y muchas veces la solución aparece justo al doblar una esquina.
-El taller de mi tío olía a madera y a barniz. Sobre la mesa había lápices gastados, reglas de metal y sillas a medio terminar. Él decía que cada mueble enseña algo, sobre todo los que salen torcidos.
+El taller de mi tío olía a madera y a barniz. Sobre la mesa había lápices gastados, reglas de metal y sillas a medio terminar. Él decía que cada mueble enseña algo, sobre todo los que salen torcidos. Por eso camino sin apuro.
 Aquella tarde la luz se cortó en todo el barrio. Los vecinos sacaron sillas a la calle, alguien trajo una guitarra y otro repartió sandía. Cuando volvió la electricidad, varias personas pidieron que la apagaran de nuevo.
 En el desierto el silencio tiene peso. De día el calor borra el horizonte, y de noche el cielo se llena de tantas estrellas que cuesta reconocer las figuras de siempre. Por eso los astrónomos eligieron ese lugar para mirar más lejos.
-En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.
+En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches.
 El valle despertó cubierto de niebla. Desde la ventana apenas se veían los álamos del camino, y el ruido del río parecía venir de todas partes. Esperamos una hora, con el café en la mano, hasta que el sol abrió un claro entre los cerros.
 Aprender a escribir sin mirar el teclado se parece a tocar un instrumento. Al comienzo cada movimiento exige atención, pero con los días los dedos encuentran su lugar y la mente queda libre para pensar en las palabras.
 La biblioteca del pueblo tenía un solo salón y una estufa a leña. En invierno los niños llegaban temprano para sentarse cerca del fuego, y don Ernesto, el bibliotecario, leía en voz alta historias de barcos, desiertos y ciudades lejanas.
-Cuando el tren se detuvo, nadie bajó. Afuera solo había un andén vacío, un reloj parado a las cinco y un perro que miraba las ventanas una por una, como si buscara a alguien que había prometido volver.
-`)],
-    correos: [1, lista(`
+Cuando el tren se detuvo, nadie bajó. Afuera solo había un andén vacío, un reloj parado a las cinco y un perro que miraba las ventanas una por una, como si buscara a alguien que había prometido volver. Nadie se movió de su asiento.
+`),
+    correos: lista(`
 Hola, Marcela: gracias por enviar la propuesta. La revisé con el equipo y nos parece muy completa. Solo tenemos una duda sobre los plazos de la segunda etapa. ¿Podemos conversarlo mañana por la tarde? Saludos, Andrés.
 Estimado señor Rojas: le escribo para confirmar su visita del miércoles a las diez de la mañana. Al llegar, pregunte por mí en la recepción. Si necesita estacionamiento, avíseme con un día de anticipación. Atentamente, Paula Díaz.
 Hola a todos: el viernes cerraremos la oficina a las dos de la tarde por trabajos en el edificio. Les pido guardar sus archivos, apagar los equipos y dejar despejados los escritorios. El lunes volvemos al horario normal. Gracias por su ayuda.
-Buenas tardes: compré una lámpara en su tienda y llegó con la pantalla rota. Adjunto dos fotos y la boleta. Me gustaría cambiarla por una igual o recibir la devolución del dinero. Quedo a la espera de su respuesta.
+Buenas tardes: compré una lámpara en su tienda y llegó con la pantalla rota. Adjunto dos fotos y la boleta. Me gustaría cambiarla por una igual o recibir la devolución del dinero. Quedo a la espera de su respuesta. Muchas gracias.
 Querida Julia: llegamos bien y la casa es tal como la describiste. Los niños ya encontraron el columpio y no quieren entrar ni a comer. Te dejamos las llaves con el vecino, como acordamos. Un abrazo grande y mil gracias.
 Estimado equipo: terminamos el proyecto dos semanas antes de lo previsto. Sé que hubo días largos y cambios de último minuto, y por eso valoro todavía más el resultado. El jueves celebraremos con un almuerzo. ¡Felicitaciones!
-`)],
-    cuentos: [1, lista(`
+`),
+    cuentos: lista(`
 El relojero del pueblo arreglaba relojes ajenos, pero nunca sabía qué hora era. Un día le regalaron uno que caminaba hacia atrás. Lo colgó en la vitrina y, desde entonces, la gente entraba solo para sentirse un poco más joven.
-La niña plantó una moneda en el patio y la regó durante una semana. No creció ningún árbol, pero su abuelo, que la miraba desde la ventana, enterró cada noche una moneda nueva. Los dos guardaron el secreto toda la vida.
-El último dragón vivía escondido en una panadería. De noche encendía los hornos y de día dormía entre los sacos de harina. Nadie sospechaba nada, aunque todos decían que ese pan tenía un sabor antiguo.
-Cuando el capitán abrió la botella, encontró un mensaje escrito con su propia letra: "No vuelvas todavía". Miró el horizonte, guardó el papel en el bolsillo y ordenó cambiar el rumbo sin dar explicaciones.
-En la biblioteca había un libro que nadie lograba terminar, porque cada noche le crecía una página. La bibliotecaria lo descubrió un martes de lluvia. No dijo nada: tomó un lápiz y empezó a escribir ella también.
-Todos los días, a la misma hora, un perro subía solo al bus y bajaba en la playa. Un pasajero curioso decidió seguirlo. Lo encontró sentado frente al mar, junto a otros doce perros, esperando la puesta de sol.
-`)],
-    noticias: [1, lista(`
+La niña plantó una moneda en el patio y la regó durante una semana. No creció ningún árbol, pero su abuelo, que la miraba desde la ventana, enterró cada noche una moneda nueva. Los dos guardaron el secreto toda la vida. Ninguno de los dos volvió a hablar de dinero.
+El último dragón vivía escondido en una panadería. De noche encendía los hornos y de día dormía entre los sacos de harina. Nadie sospechaba nada, aunque todos decían que ese pan tenía un sabor antiguo. Ella anotó la receta por si un día se marchaba.
+Cuando el capitán abrió la botella, encontró un mensaje escrito con su propia letra: "No vuelvas todavía". Miró el horizonte, guardó el papel en el bolsillo y ordenó cambiar el rumbo sin dar explicaciones. La tripulación nunca supo por qué sonreía.
+En la biblioteca había un libro que nadie lograba terminar, porque cada noche le crecía una página. La bibliotecaria lo descubrió un martes de lluvia. No dijo nada: tomó un lápiz y empezó a escribir ella también. Esa noche, el libro creció el doble.
+Todos los días, a la misma hora, un perro subía solo al bus y bajaba en la playa. Un pasajero curioso decidió seguirlo. Lo encontró sentado frente al mar, junto a otros doce perros, esperando la puesta de sol. Desde entonces, el bus lleva un pasajero más.
+`),
+    noticias: lista(`
 Vecinos de un barrio del puerto convirtieron un terreno abandonado en una plaza con juegos, árboles y una pequeña cancha. El trabajo tomó cuatro meses y participaron más de sesenta familias. La inauguración será este domingo a mediodía.
-Un grupo de estudiantes diseñó una bicicleta que carga teléfonos mientras se pedalea. El invento obtuvo el primer lugar en la feria de ciencias del colegio y ahora buscan apoyo para fabricar veinte unidades más.
-La biblioteca municipal abrirá también los sábados durante el invierno. Según su directora, la idea es ofrecer un espacio con calefacción, lectura y talleres gratuitos. Las inscripciones comienzan la próxima semana.
-Las lluvias del fin de semana llenaron el embalse por primera vez en ocho años. Los agricultores de la zona recibieron la noticia con alivio, aunque recordaron que todavía es necesario cuidar el agua en los meses de verano.
-Una panadera de setenta y ocho años ganó el concurso regional con una receta que aprendió de su madre. El jurado destacó la textura de la masa y el aroma a anís. Ella prometió seguir horneando mientras tenga harina.
-El tren que une la costa con la capital volverá a funcionar después de una década. El recorrido tendrá nueve paradas y tardará cerca de dos horas. Las primeras pruebas, sin pasajeros, se harán durante la noche.
-`)],
-    clasicos: [1, lista(`
+Un grupo de estudiantes diseñó una bicicleta que carga teléfonos mientras se pedalea. El invento obtuvo el primer lugar en la feria de ciencias del colegio y ahora buscan apoyo para fabricar veinte unidades más. Cada equipo costó menos que un par de zapatillas.
+La biblioteca municipal abrirá también los sábados durante el invierno. Según su directora, la idea es ofrecer un espacio con calefacción, lectura y talleres gratuitos. Las inscripciones comienzan la próxima semana. Habrá cupos para niños y adultos mayores.
+Las lluvias del fin de semana llenaron el embalse por primera vez en ocho años. Los agricultores de la zona recibieron la noticia con alivio, aunque recordaron que todavía es necesario cuidar el agua en los meses de verano. La medida se revisará en marzo.
+Una panadera de setenta y ocho años ganó el concurso regional con una receta que aprendió de su madre. El jurado destacó la textura de la masa y el aroma a anís. Ella prometió seguir horneando mientras tenga harina. La receta se podrá probar en su local.
+El tren que une la costa con la capital volverá a funcionar después de una década. El recorrido tendrá nueve paradas y tardará cerca de dos horas. Las primeras pruebas, sin pasajeros, se harán durante la noche. Los pasajes se venderán desde marzo por internet.
+`),
+    clasicos: lista(`
 Volverán las oscuras golondrinas en tu balcón sus nidos a colgar, y otra vez con el ala a sus cristales jugando llamarán. Gustavo Adolfo Bécquer.
 Cultivo una rosa blanca, en julio como en enero, para el amigo sincero que me da su mano franca. José Martí.
 ¿Qué es la vida? Un frenesí. ¿Qué es la vida? Una ilusión, una sombra, una ficción, y el mayor bien es pequeño; que toda la vida es sueño, y los sueños, sueños son. Pedro Calderón de la Barca.
@@ -443,8 +653,8 @@ Juventud, divino tesoro, ¡ya te vas para no volver! Cuando quiero llorar, no ll
 Con diez cañones por banda, viento en popa, a toda vela, no corta el mar, sino vuela un velero bergantín. José de Espronceda.
 Nuestras vidas son los ríos que van a dar en la mar, que es el morir; allí van los señoríos derechos a se acabar y consumir. Jorge Manrique.
 ¿Qué es poesía?, dices mientras clavas en mi pupila tu pupila azul. ¿Qué es poesía? ¿Y tú me lo preguntas? Poesía... eres tú. Gustavo Adolfo Bécquer.
-`)],
-    ortografia: [3, lista(`
+`),
+    ortografia: lista(`
 Ahí hay un niño que dice "¡ay!" cada vez que tropieza.
 Voy a ver si puedo haber terminado antes de las seis.
 Haz la cama y has de saber que después haremos el resto.
@@ -463,8 +673,8 @@ Abría la puerta cada mañana, pero hoy habría preferido dormir.
 La exhibición exhaustiva exigió una excelente excavadora.
 El bello paisaje erizó el vello de sus brazos.
 Casó al príncipe el mismo que cazó al jabalí.
-`)],
-    trabalenguas: [3, lista(`
+`),
+    trabalenguas: lista(`
 Tres tristes tigres tragaban trigo en un trigal.
 Pablito clavó un clavito; ¿qué clavito clavó Pablito?
 El cielo está enladrillado; ¿quién lo desenladrillará?
@@ -483,8 +693,8 @@ El desoxirribonucleico es un ácido imprescindible para la vida.
 Los extraterrestres extraviados examinaron exóticas exhibiciones.
 Me han dicho un dicho que dicen que he dicho yo.
 Qué triste estás, Tristán, con tan tétrica trama teatral.
-`)],
-    todo: [3, lista(`
+`),
+    todo: lista(`
 La boleta 3087 (12/05) suma $48.990, con 19 % de IVA.
 ¿Confirmas 6 entradas, fila 14, para el sábado 23 a las 20:30?
 El vuelo 1742 sale a las 6:55; preséntate antes de las 4:30.
@@ -501,21 +711,28 @@ El informe (páginas 18-46) dice: "Creció un 7,3 % en 2025".
 Reunión: martes 09/06, 15:45, sala 2; llevar 10 copias.
 Zoe midió 1,68 m en marzo y 1,71 m en diciembre: ¡3 cm más!
 Pedido 60-215: 4 kg de yuca, 2 kg de kiwi y 1 caja de jengibre.
-`)],
-    exigentes: [1, lista(`
+`),
+    exigentes: lista(`
 El 18 de septiembre de 1997, a las 7:40 de la mañana, Ximena Echeverría abrió la imprenta con una sola máquina, 2 empleados y $350.000 en el bolsillo. "Si duramos un año, celebramos", dijo. Hoy trabajan allí 46 personas, se imprimen 12.800 ejemplares por semana y el 63 % de los pedidos viene de otras regiones. ¿Su explicación? "Nunca prometimos una fecha que no pudiéramos cumplir; ni siquiera en diciembre, cuando nadie duerme".
 Informe de excavación (sector B, nivel 4): se hallaron 27 fragmentos de cerámica, 3 puntas de flecha y una vasija casi completa, de 31 cm de alto. La profesora Quiñones calcula una antigüedad de entre 1.200 y 1.500 años; su colega, el doctor Iñaki Zubizarreta, prefiere esperar los análisis del laboratorio. "Una hipótesis sin pruebas es solo una opinión con sombrero", advirtió. El próximo equipo llegará el 14/03, si el clima lo permite.
 ¿Cuánto cuesta cruzar el país en bicicleta? Joaquín Yáñez hizo la cuenta: 87 días, 4.270 kilómetros, 11 pinchazos y $1.845.600 en comida, repuestos y alojamiento. Gastó un 22 % menos de lo previsto, porque en 19 pueblos alguien le ofreció techo gratis. "Llevaba mapa, GPS y dos libretas", cuenta, "pero lo más útil fue saludar primero". Su récord fue de 138 kilómetros en un día; su peor jornada, de apenas 9, contra el viento.
 Acta de la reunión del jueves 26: asistieron 14 de los 18 socios. Se aprobó, por 11 votos contra 3, pintar la fachada (presupuesto: $2.480.000) y se rechazó instalar un quiosco junto al jardín. Washington Fernández preguntó: "¿Y la filtración del subterráneo?". La administradora explicó que el gásfiter vendrá el lunes, entre las 8:30 y las 11:00. La próxima sesión será el 24 de julio, a las 19:15, en la sala 5 del primer piso.
 La sinfonía dura 67 minutos, exige 92 músicos y tiene un pasaje, en la página 143, que asusta hasta a los más expertos. Kiyoko Watanabe lo ensayó 5 horas diarias durante 3 semanas; aun así, la víspera del estreno llamó a su maestro. "¿Y si me equivoco?", preguntó. "Entonces, hazlo con convicción", respondió él. El 9 de octubre, ante 2.300 personas, tocó el pasaje sin un solo error... y falló una nota facilísima en la página siguiente.
-`)],
-    ritmo: [1, lista(`
+`),
+    ritmo: lista(`
 Hay un momento en que los dedos dejan de buscar las teclas y empiezan a seguir las ideas. No llega de golpe ni avisa. Un día escribes una frase completa sin pensar en las manos, y luego otra, y otra más. La pantalla se llena de palabras y tú solo escuchas el ritmo suave de las teclas, parejo como la lluvia sobre un techo de madera.
 La casa de mi infancia tenía una puerta verde y una escalera que sonaba distinto en cada paso. Mi hermano y yo sabíamos dónde pisar para bajar sin ruido cuando todos dormían. Cada noche llegábamos a la cocina, abríamos el tarro de las galletas y comíamos en silencio, muertos de risa, seguros de que nadie lo sabía.
 Salimos temprano, con el aire frío en la cara y el camino vacío por delante. Durante un rato nadie habló. El sol fue subiendo detrás de los cerros y todo cambió de color, primero gris, luego rosado y al final amarillo. Cuando paramos a tomar café, sentimos que el viaje ya había valido la pena.
 Escribir rápido no consiste en apurarse, sino en no detenerse. Quien corre entre una letra y otra se cansa y se equivoca. Quien mantiene un paso tranquilo llega antes y con menos errores. Por eso conviene mirar siempre una palabra más adelante y dejar que las manos terminen solas la palabra anterior.
 El mercado cierra tarde los viernes y la calle se llena de gente que camina sin apuro. Unos buscan fruta, otros conversan en las esquinas y los niños corren entre los puestos. Al final del día queda un olor a pan y a flores, y los vendedores guardan todo mientras cantan alguna canción antigua.
 Me gusta trabajar cuando la ciudad todavía duerme. A esa hora no suena el teléfono, nadie toca la puerta y las ideas se ordenan mejor. Preparo un té, abro la ventana y escribo lo primero que aparece. Casi siempre lo borro después, pero de ese borrador sale lo que de verdad quería decir.
-`)]
+La lluvia empezó cuando todos salían del cine y nadie llevaba paraguas. Algunos corrieron hasta la esquina, otros se quedaron bajo el techo de la entrada. Al rato estaban conversando entre desconocidos, como si esa espera fuera la mejor parte de la noche.
+Mi abuelo decía que el tiempo pasa distinto en el campo. Allá las horas se miden por la sombra de los árboles y por el sonido de los animales. Cuando lo visitaba en verano, dejaba el reloj en un cajón y no volvía a mirarlo hasta el día de la partida.
+Hay libros que uno lee de una sola vez y otros que acompañan durante meses. Los primeros se parecen a un viaje corto. Los segundos terminan siendo parte de la casa: siempre están cerca, abiertos en alguna página, esperando que uno tenga un momento libre.
+El barco salió antes del amanecer y el puerto quedó atrás en pocos minutos. El agua estaba tan quieta que parecía de vidrio. Nadie hablaba. Solo se oía el motor y, de vez en cuando, el grito de una gaviota que nos seguía desde la costa.
+Aprendí a cocinar por necesidad y seguí haciéndolo por gusto. Al principio quemaba el arroz y olvidaba la sal. Ahora invito a mis amigos, pongo música y dejo que la olla haga su trabajo mientras conversamos de cualquier cosa en torno a la mesa.
+Cada mañana cruzo el mismo parque y casi nunca veo lo mismo. Un día hay hojas nuevas, otro día aparece un perro que no conocía. Camino despacio, saludo a la señora de los diarios y llego al trabajo con la cabeza despejada y ganas de empezar.
+`)
   };
+  for (const id of ['ritmo45', 'ritmo50', 'ritmo55']) g.Textos[id] = g.Textos.ritmo;
 })(globalThis);
