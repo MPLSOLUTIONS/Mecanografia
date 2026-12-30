@@ -191,7 +191,7 @@ test('index.html pide la versión actual de los archivos, para que el navegador 
   const { readFileSync } = require('node:fs');
   const leer = f => readFileSync(`${__dirname}/../${f}`, 'utf8');
   const rutas = [...leer('index.html').matchAll(/(?:src|href)="((?:js\/|estilos)[^"?]*)(?:\?v=(\w*))?"/g)];
-  assert.equal(rutas.length, 9);
+  assert.equal(rutas.length, 8);
   const suma = require('node:crypto').createHash('sha256');
   for (const [, ruta] of rutas) suma.update(leer(ruta));
   const version = suma.digest('hex').slice(0, 8);

@@ -29,7 +29,7 @@ No hay que instalar ni compilar nada.
 - `js/textos.js`: frases y textos de cada clase.
 - `js/teclado.js`: distribuciones latinoamericana y de España, teclas especiales de PC y Mac, y el dedo de cada tecla.
 - `js/motor.js`: cálculo de velocidad y precisión.
-- `js/sonido.js`: sonido de las teclas. `js/golpes.js` trae los golpes grabados de una máquina de escribir (CC0, de OpenGameArt).
+- `js/sonido.js`: sonido de las teclas.
 - `js/avances.js`: avances guardados en `localStorage`.
 - `js/app.js`: pantalla.
 
