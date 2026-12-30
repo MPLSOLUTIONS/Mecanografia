@@ -110,16 +110,16 @@
 
   function estado() {
     $('estado').textContent = document.activeElement === entrada
-      ? (ej.malas.has(ej.pos - 1) ? 'Pulsa Borrar para corregir la letra en rojo.' : ej.empezado ? 'Pulsa Esc para empezar de nuevo.' : 'Escribe para empezar. Si te equivocas, pulsa Borrar para corregir.')
+      ? (ej.malas.has(ej.pos - 1) ? 'Pulsa Borrar para corregir la letra en rojo.' : ej.empezado ? 'Si quieres rehacerlo, pulsa Esc o Repetir ejercicio.' : 'Escribe para empezar. Si te equivocas, pulsa Borrar para corregir.')
       : 'Haz clic en la hoja para escribir.';
   }
 
-  function empezar(i, enfocar) {
+  function empezar(i, enfocar, texto = generar(i)) {
     nivel = i;
     datos.actual = NIVELES[i].id;
     guardar();
     clearInterval(reloj);
-    ej = Motor.crear(generar(i));
+    ej = Motor.crear(texto);
     tildePulsada = false;
     vaciarEntrada();
     const n = NIVELES[i];
@@ -145,6 +145,9 @@
     if (enfocar) { location.hash = 'practicar'; mostrar(true); }
     estado();
   }
+
+  // Vuelve al principio con el mismo texto; el intento a medias no se guarda.
+  const rehacer = () => empezar(nivel, true, ej.letras.join(''));
 
   function recibir(c) {
     if (ej.terminado) return;
@@ -233,7 +236,7 @@
   entrada.addEventListener('focus', estado);
   entrada.addEventListener('blur', estado);
   entrada.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { e.preventDefault(); empezar(nivel, true); return; }
+    if (e.key === 'Escape') { e.preventDefault(); rehacer(); return; }
     if (e.repeat && e.key.length === 1) { e.preventDefault(); return; }
     if (e.key === 'Backspace' && !e.isComposing) { e.preventDefault(); retroceder(); return; }
     if (e.key === 'Dead') { tildePulsada = true; marcarTecla(); }
@@ -252,6 +255,7 @@
       entrada.focus({ preventScroll: true });
   });
   $('seguir').onclick = () => empezar(nivel + 1, true);
+  $('rehacer').onclick = rehacer;
   $('repetir').onclick = () => empezar(nivel, true);
 
   // ---------- Niveles ----------
