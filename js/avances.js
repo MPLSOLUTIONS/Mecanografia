@@ -45,9 +45,9 @@
     sumar(semana.pares, pares);
   }
 
-  // Letras falladas, de más a menos errores.
-  const peores = letras => Object.entries(letras).filter(([, [, mal]]) => mal)
-    .sort(([, a], [, b]) => b[1] - a[1] || a[0] - b[0]);
+  // Letras falladas, de más a menos errores o, con `porAcierto`, de menor a mayor porcentaje de acierto.
+  const peores = (letras, porAcierto) => Object.entries(letras).filter(([, [, mal]]) => mal)
+    .sort(([, a], [, b]) => (porAcierto ? b[1] / b[0] - a[1] / a[0] : 0) || b[1] - a[1] || a[0] - b[0]);
 
   // El historial repartido por sección. Una sección va desde el nivel que trae `etapa` hasta la siguiente.
   function porEtapa(historial, niveles) {

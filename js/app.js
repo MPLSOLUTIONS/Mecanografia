@@ -311,8 +311,9 @@
   };
   const fechaCorta = f => new Date(f).toLocaleDateString('es', { day: 'numeric', month: 'short' });
 
+  // Con `max` es la tabla general, que va por porcentaje de acierto.
   function dibujarErrores(id, letras, max) {
-    const peores = Avances.peores(letras).slice(0, max);
+    const peores = Avances.peores(letras, !!max).slice(0, max);
     if (!peores.length) { $(id).replaceChildren(crea('caption', '', 'Sin errores')); return; }
     $(id).innerHTML = '<thead><tr><th>Letra</th><th>Errores</th><th>Veces que apareció</th><th>Aciertos</th></tr></thead><tbody></tbody>';
     $(id).tBodies[0].append(...peores.map(([c, [veces, mal]]) => {
