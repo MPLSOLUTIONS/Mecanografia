@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 for (const f of ['teclado', 'textos', 'niveles', 'motor', 'avances']) require(`../js/${f}.js`);
-const { NIVELES, generar, palabrasDe } = globalThis.Niveles;
+const { NIVELES, ALTERNADAS, generar, largoDe, palabrasDe } = globalThis.Niveles;
 const { Teclado, Textos, Motor, Avances } = globalThis;
 
 test('cada ejercicio se puede escribir en las dos distribuciones', () => {
@@ -16,9 +16,8 @@ test('cada ejercicio se puede escribir en las dos distribuciones', () => {
 });
 
 test('todas las frases y textos se pueden escribir, sin repetidos', () => {
-  for (const [id, [cuantos, lista]] of Object.entries(Textos)) {
+  for (const [id, lista] of Object.entries(Textos)) {
     assert.ok(NIVELES.some(n => n.id === id), id);
-    assert.ok(lista.length > cuantos, id);
     assert.equal(new Set(lista).size, lista.length, id);
     for (const frase of lista) for (const d of Object.keys(Teclado.DISTRIBUCIONES)) for (const c of frase)
       assert.ok(Teclado.pulsaciones(d, c).length, `${id} ${d}: «${c}» en ${frase}`);
@@ -27,11 +26,32 @@ test('todas las frases y textos se pueden escribir, sin repetidos', () => {
 
 test('los primeros niveles solo usan letras ya aprendidas y hay palabras de sobra', () => {
   let letras = ' ';
-  NIVELES.slice(0, 10).forEach((n, i) => {
+  NIVELES.slice(0, 13).forEach((n, i) => {
     letras += n.nuevas;
     for (let v = 0; v < 40; v++) for (const c of generar(i)) assert.ok(letras.includes(c), `${n.id}: «${c}»`);
-    if (n.tipo !== 'patrones') assert.ok(palabrasDe(i).conNuevas.length >= 10, n.id);
+    if (['mixto', 'palabras'].includes(n.tipo)) assert.ok(palabrasDe(i).conNuevas.length >= 10, n.id);
   });
+});
+
+test('el texto crece de un nivel a otro y cada ejercicio queda cerca de su largo', () => {
+  let antes = 0;
+  NIVELES.forEach((n, i) => {
+    if (!Textos[n.id]) return;
+    const largo = largoDe(i), salieron = new Set();
+    assert.ok(largo > antes, n.id);
+    antes = largo;
+    for (let v = 0; v < 300; v++) {
+      const texto = generar(i);
+      assert.ok(Math.abs(texto.length - largo) <= largo * 0.13, `${n.id}: ${texto.length} de ${largo}`);
+      for (const frase of Textos[n.id]) if (texto.includes(frase)) salieron.add(frase);
+    }
+    assert.equal(salieron.size, Textos[n.id].length, `${n.id}: hay textos que nunca salen`);
+  });
+});
+
+test('en manos alternadas cada letra cambia de mano', () => {
+  const izquierda = c => Teclado.pulsaciones('latam', c)[0].dedo < 4;
+  for (const p of ALTERNADAS) [...p].slice(1).forEach((c, i) => assert.notEqual(izquierda(c), izquierda(p[i]), p));
 });
 
 test('las tildes son dos pulsaciones y cambian con la distribución', () => {
@@ -158,7 +178,7 @@ test('acepta copias del formato anterior y rechaza archivos que no son una copia
 test('reparte el historial por sección, en orden y sin los niveles que ya no existen', () => {
   const x = nivel => ({ nivel });
   const etapas = Avances.porEtapa([x('tildes'), x('inicio'), x('borrado'), x(NIVELES[1].id)], NIVELES);
-  assert.equal(etapas.length, 6);
+  assert.equal(etapas.length, 7);
   assert.deepEqual(etapas[0], { etapa: 'Movilidad de dedos', serie: [x('inicio'), x(NIVELES[1].id)] });
   assert.deepEqual(etapas[1].serie, [x('tildes')]);
   assert.deepEqual(etapas[2].serie, []);

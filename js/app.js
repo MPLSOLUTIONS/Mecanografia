@@ -256,7 +256,12 @@
 
   // ---------- Niveles ----------
   function dibujarNiveles() {
-    $('lista').replaceChildren(...NIVELES.flatMap((n, i) => {
+    // Al redibujar siguen abiertas las etapas que ya lo estaban, más la del nivel en práctica.
+    const abiertas = new Set([...$('lista').querySelectorAll('details[open]')].map(d => d.dataset.etapa));
+    const etapas = [];
+    NIVELES.forEach((n, i) => {
+      if (n.etapa) etapas.push({ nombre: n.etapa, niveles: crea('ol'), total: 0, superados: 0, actual: false });
+      const etapa = etapas.at(-1);
       const mejor = datos.niveles[n.id];
       const b = crea('button');
       if (i === nivel) b.setAttribute('aria-current', 'true');
@@ -269,10 +274,18 @@
       b.onclick = () => empezar(i, true);
       const li = crea('li');
       li.append(b);
-      if (!n.etapa) return li;
-      const etapa = crea('li', 'etapa');
-      etapa.append(crea('h3', '', n.etapa));
-      return [etapa, li];
+      etapa.niveles.append(li);
+      etapa.total++;
+      if (mejor?.superado) etapa.superados++;
+      if (i === nivel) etapa.actual = true;
+    });
+    $('lista').replaceChildren(...etapas.map(e => {
+      const d = crea('details'), titulo = crea('summary');
+      d.dataset.etapa = e.nombre;
+      d.open = e.actual || abiertas.has(e.nombre);
+      titulo.append(crea('h2', '', e.nombre), crea('span', '', `${e.superados} de ${e.total} superados`));
+      d.append(titulo, e.niveles);
+      return d;
     }));
   }
 
