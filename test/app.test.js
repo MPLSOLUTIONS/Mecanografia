@@ -178,7 +178,7 @@ test('acepta copias del formato anterior y rechaza archivos que no son una copia
 test('reparte el historial por sección, en orden y sin los niveles que ya no existen', () => {
   const x = nivel => ({ nivel });
   const etapas = Avances.porEtapa([x('tildes'), x('inicio'), x('borrado'), x(NIVELES[1].id)], NIVELES);
-  assert.equal(etapas.length, 7);
+  assert.equal(etapas.length, 9);
   assert.deepEqual(etapas[0], { etapa: 'Movilidad de dedos', serie: [x('inicio'), x(NIVELES[1].id)] });
   assert.deepEqual(etapas[1].serie, [x('tildes')]);
   assert.deepEqual(etapas[2].serie, []);

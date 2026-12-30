@@ -65,6 +65,17 @@
     { id: 'ritmo', nombre: 'Ritmo final', nuevas: '', muestra: 'Textos fluidos a toda velocidad', tipo: 'textos', precision: 96, ppm: 60 }
   ];
 
+  // Los mismos temas de la versión básica, con textos más largos y metas más altas. Van antes del nivel `antes`.
+  function agregarTemas(antes, version, sufijo, etapa, largo, precision, desde, hasta) {
+    const temas = NIVELES.slice(NIVELES.findIndex(n => n.id === 'viajes'), NIVELES.findIndex(n => n.id === 'largas'));
+    NIVELES.splice(NIVELES.findIndex(n => n.id === antes), 0, ...temas.map((n, k) => ({
+      ...n, id: n.id + sufijo, nombre: `${n.nombre} (${version})`, etapa: k ? undefined : etapa, largo, precision,
+      ppm: Math.round(desde + (hasta - desde) * k / (temas.length - 1))
+    })));
+  }
+  agregarTemas('ortografia', 'intermedia', 2, 'Temas: versión intermedia', [290, 340], 95, 34, 40);
+  agregarTemas('ritmo45', 'avanzada', 3, 'Temas: versión avanzada', [450, 480], 96, 42, 50);
+
   const PALABRAS = `
 ala alas sal salsa falda faldas las sala salas laja lajas saña daña dañas asa asas kaka alada aladas fada
 gala galas haga hagas gafas hada hadas halla hallas llaga llagas agalla hala
